@@ -22,9 +22,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_TARGET = Path(os.environ.get("MJU_TARGET") or Path.home() / ".agents" / "skills" / "mju")
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", "node_modules"}
-# 版本库与本地配置不属于分发内容：不公开清单更不该散布到安装位置
-SKIP_FILES = {".DS_Store", "Thumbs.db", ".gitignore", ".gitattributes", ".local-markers.json"}
+SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", "node_modules", ".idea", ".vscode"}
+# 任意目录都不发布的系统/本机文件
+SKIP_FILES = {".DS_Store", "Thumbs.db", ".local-markers.json"}
+# 仅仓库根的版本库配置不发布；templates/ 内的同名文件是给新项目的模板，必须随包分发
+SKIP_ROOT_FILES = {".gitignore", ".gitattributes"}
 
 
 def digest(path: Path) -> str:
@@ -38,11 +40,15 @@ def digest(path: Path) -> str:
 def walk(base: Path):
     for dirpath, dirnames, filenames in os.walk(base):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+        root = Path(dirpath)
         for name in sorted(filenames):
             if name in SKIP_FILES:
                 continue
-            full = Path(dirpath) / name
-            yield full.relative_to(base), full
+            full = root / name
+            rel = full.relative_to(base)
+            if rel.parent == Path(".") and name in SKIP_ROOT_FILES:
+                continue
+            yield rel, full
 
 
 def main() -> int:

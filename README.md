@@ -89,17 +89,21 @@ tools/                        →  校验器：确定性检查（不代替创作
 - 一个独立的项目工作目录。
 - 只有真实写入/生成阶段才需要 LibTV；故事、分镜、语义、提示词阶段均可离线运行。
 
-### 2. 保留完整源包
-
-整包放在项目可访问的位置。**不要只复制一个 SKILL.md 就当作安装完成**——工具依赖 `tools/` 与 `schemas/`。
-
-### 3. 创建项目配置
+### 2. 安装到本机技能目录（推荐）
 
 ```powershell
-copy project.example.yaml project.yaml
+git clone https://github.com/cdisesx/mju.git
+cd mju
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-逐字段填写 `project_id`、`profile_version`、`paths` 与各阶段配置；暂时不用的阶段保持 `null`，不要编造数值。字段含义均写在模板注释中，详见 [配置手册](docs/配置手册.md)。
+一键安装到 `%USERPROFILE%\.agents\skills\mju`（含 `skills/`、`tools/`、`schemas/`、`templates/`、`project.example.yaml`）；更新版本重跑即可。**不要只复制单个 SKILL.md**——工具依赖 `tools/` 与 `schemas/`。手动发布可用 `python publish.py`，详见 [快速上手](docs/01-快速上手.md)。
+
+### 3. 在空目录 init 并填写配置
+
+新建并进入一个空项目目录，让 agent 执行 **init**：它会从本地 `MJU_HOME`（默认 `~/.agents/skills/mju`）复制 `project.example.yaml` 与 `templates/project/` 目录骨架，**不覆盖已有文件、不联网拉取、不编造模型/空间 ID**。操练流程见 `skills/ops/references/init-project.md`。
+
+也可手动 `copy project.example.yaml project.yaml` 并按 `templates/project/directories.txt` 建目录。逐字段填写 `project_id`、`profile_version`、`paths`；暂时不用的阶段保持 `null`，详见 [配置手册](docs/配置手册.md)。
 
 图片/视频默认模型在 `runtime.model_preferences` 配置（按 `kf`/`asset`/`video` 等用途给默认值与 `allowed` 白名单）；**留空也能跑**——由 agent 按平台实时能力契约选模，批次生成前用 `plan-validator check-models` 校验。
 
@@ -182,7 +186,7 @@ python publish.py --check            # 发布前只比对，不写盘
 python publish.py --test             # 一键发布 + 在目标目录跑回归
 ```
 
-**一键发布**（`publish.py`）逐文件覆盖到已安装位置，**不删除目标独有文件**，默认目标 `~/.agents/skills/mju`，可用 `--target` 或环境变量 `MJU_TARGET` 覆盖。源码是唯一真相，安装位置只作分发。
+**一键发布**（`publish.py`）逐文件覆盖到已安装位置，**不删除目标独有文件**，默认目标 `~/.agents/skills/mju`，可用 `--target` 或环境变量 `MJU_TARGET` 覆盖；Windows 可直接跑 `install.ps1`（自动建目录，或在无本地源码时浅克隆后发布）。`templates/project/` 是 init 的公用配置与目录骨架，随包分发到安装目录，init 时直接本地复制。源码是唯一真相，安装位置只作分发。
 
 ---
 

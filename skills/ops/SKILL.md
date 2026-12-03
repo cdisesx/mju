@@ -117,6 +117,7 @@ description: 流程路由、动作索引、授权、恢复与集成交付。用�
 - 换 agent、上下文压缩或技能版本变化时，重读当前技能卡，不靠记忆续跑。
 
 ## 执行流程
+0. 目标是空目录且没有 `project.yaml` 时，先按 `references/init-project.md` 用本地 `MJU_HOME` 模板初始化，再进入下面流程；已有项目不重复 init。
 1. 识别任务类型，选 `light`／`controlled` 与 `batch`／`focus`。
 2. 查动作索引定位必读与三问；答不上就停，不硬做。
 3. 校验阶段门与输入版本，分派唯一技能（`story`／`board`／`asset`／`prompt`／`canvas`／`ledger`）。
@@ -140,7 +141,8 @@ description: 流程路由、动作索引、授权、恢复与集成交付。用�
 - 无真实 provider usage 时只报字符数，不伪造 Token 数。
 
 ## 参考导航
-- **`任何产出动作开始之前`** 读取 `references/action-index.md`——**动作 → 必读 → 三问**的唯一入口，21 行覆盖从导入原文到改画风的常用动作。
+- **`在空目录新建/初始化项目（init）`** 读取 `references/init-project.md`（定位本地 `MJU_HOME`、复制 `project.example.yaml` 与 `templates/project` 骨架、不覆盖不联网）。
+- **`任何产出动作开始之前`** 读取 `references/action-index.md`——**动作 → 必读 → 三问**的唯一入口，覆盖从初始化、导入原文到改画风的常用动作。
 - `选择技能、判断加载路径、或不确定该不该建 run-context 时` 读取 `references/routing.md`。
 - `上下文切换、失败、或外部结果未知时` 读取 `references/recovery.md`。
 - `汇总验收、内容与生产状态时` 读取 `references/integration.md`。

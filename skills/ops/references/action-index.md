@@ -22,6 +22,7 @@
 
 | 动作 | 必读（按序） | 三问（答不上就不动手） |
 |---|---|---|
+| **初始化新项目（init，空目录）** | `ops/references/init-project.md` | ① `MJU_HOME` 本地模板与工具齐全吗（**不联网 clone**，缺了先跑 `install.ps1`）？② 目标目录是否无 `project.yaml`、无业务产物（**不覆盖**，已有则走差异合并）？③ `project_id` 与 `paths` 确认了吗——模型/spaceId/token 是否都留空、不编造？ |
 | **导入原文 / 抽 EV** | `story/references/source-index.md` → `story/references/story-units.md` §1–§2 | ① 来源可读、hash 与定位记了吗？② 这一场挂在哪个 EV 上（挂不上就是孤儿）？③ 保留／合并／删除／重排的理由写了吗？ |
 | **组织 PU / 分集** | `story/references/story-units.md` §3–§4 → `story/references/episode-planning.md` | ① 这个 PU 的目标、阻碍、转折、结算齐了吗？② 集尾边界定在哪、下一个边界是什么？③ 改这里要重跑哪些下游？ |
 | **建 Focus packet / 提交单元** | `story/references/focus-operations.md` §2／§3／§5 → `story/references/state-model.md` | ① `state_version` 是当前的吗？② `required`／`forbidden`／`future` 写全了吗？③ review 的 `candidate_hash` 与当前 candidate 对得上吗？ |

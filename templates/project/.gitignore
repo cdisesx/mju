@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 工具生成的机器报告（可随时重新生成；权威产物不在此列）
+reports/
+
+# 操作系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# 说明：project.yaml、prompts/、storyboard/、plans/、runs/、media/ 等
+# 都是项目权威或留档产物，默认不忽略；如媒体体积过大，可自行追加 media/ 规则。
