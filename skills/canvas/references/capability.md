@@ -98,3 +98,33 @@
 | `create_node` / `get_model` / `search_models` 全报 `MODEL_CATALOG_UNAVAILABLE ... 405` | **不是限流、不是额度、不是连接失效**。`create_project` / 读画布 / 搜资产全正常，只有"模型目录"这条通道挂了。换模型、重连、重启都无效，**只能等**（实测 24 分钟自愈） |
 
 此时该做的是：把提示词与坐标清单写好，通道恢复后一次建完。
+
+---
+
+## 7. 项目默认模型与模型门（model_preferences）
+
+`project.yaml` 的 `runtime.model_preferences` 是**项目策略，不是平台能力**；字段结构见 `docs/配置手册.md` 的 runtime 节。出厂 `defaults` 全为 `null`、`allowed` 为空，即不内置任何具体模型默认。
+
+**解析优先级**（`plan-validator check-models` 与人工选模同一口径）：
+
+```text
+节点显式 model / --model ＞ 批次生成授权 model ＞ defaults.<用途> ＞ defaults.image|video ＞ defaults.default ＞ 空
+```
+
+- 用途键：`kf`（关键帧）、`asset`（R/C/M/S/L/P/F/U/X）、`image`（其他图片）、`video`、`default`；`r/c/s/...` 会先归并到 `asset`，`kf/asset` 未配置时回退 `image`。
+- `allowed` 非空：节点模型、授权 `model`、CapabilityProfile 模型都必须在白名单内，否则 `model_not_allowed`。
+- `enforce: true`：解析不出模型直接 `model_unresolved`；默认 `false` 只给 `model_unconfigured` 警告，仍需按 `get_model` 契约显式选模。
+- 提供 `--capability` 时校验可结构化的部分：模型/节点类型一致、`semantic_mode` 属于 `supported_modes`、`duration_ms`（或契约显式标注秒单位时的 `duration`）落在时长域、参考条数不超过 `reference_limits.max_refs`。**字段名与单位不明确就跳过，不猜参数。**
+- 同时给 `--authorization` 与 `--nodes` 时：`approved_node_ids` 必须覆盖本批节点；节点**显式**模型必须与授权 `model` 一致（一批一模型）；未显式写模型的节点以授权模型为准。
+
+```powershell
+# 建节点前：按用途解析项目默认（不给 --capability 时只做配置/白名单解析）
+python tools/plan-validator/main.py check-models --project-config project.json --usage video
+
+# 批次 generate 前：节点 + 批次授权 + 实时能力契约一起校验
+python tools/plan-validator/main.py check-models `
+  --project-config project.json --nodes execution-request.json `
+  --authorization generation-authorization.json --capability capability-star.json
+```
+
+> 工具核心零第三方依赖：直接传 `.yaml` 需要可选的 PyYAML；没有时让 agent 把 `runtime.model_preferences` 物化为 JSON（`--preferences prefs.json`），或传 JSON 版项目配置。技能卡里的经验模型（5-5 / 5.0-pro / star-video2-fast）只是**未配置且暂无契约时的起点**，不能替代 `get_model` 实时契约，也不是项目默认值。

@@ -50,7 +50,7 @@ description: 画布归组、节点规划、关键帧与 LibTV 写入恢复。用
 - **跨画布节点 id 不通用**；新画布要挂已有资产，先 `apply_asset_to_canvas` 拿节点号。
 - **节点冻结**：出过产物（`taskInfo` 有值或 `url` 非空）一律建 `· 抽重-N` 副本再改。
 - **生成预算**：单节点 ≤2 次（第 3 次须作者点头）；单集 ≤ 有帧数＋3；整批 ≤ Σ帧数×1.5。同一提示词同一节点跑两次不对，是判词或参考图的问题。
-- 模型与参数来自当前运行时契约：`KF-*` 用 5-5、资产图用 5.0-pro、视频默认 `star-video2-fast` `720p` 整数 4–15s。**模式一律全能参考（见 `../prompt/references/reference-mode.md`）；换模型不能改模式**——调用顺序（先 `wanx3.0` create 落 mixed2video，再 `update_node(model=…)` 切）在 `references/capability.md`。
+- **模型选择顺序**：节点显式 `model` ＞批次授权 `model`＞`project.yaml` 的 `runtime.model_preferences.defaults`（kf/asset/video）＞实时 `get_model` 契约；`allowed` 非空时必须命中白名单。参数（字段名/分辨率/时长/参考上限/模式）一律以 CapabilityProfile 为准，经验起点（`KF-*` 5-5、资产 5.0-pro、视频 `star-video2-fast`）与换模型调用顺序见 `references/capability.md`。**批次 generate 前跑 `plan-validator check-models`**；模式一律全能参考，换模型不改模式（见 `../prompt/references/reference-mode.md`）。
 
 ## 常见误判
 
@@ -67,7 +67,7 @@ description: 画布归组、节点规划、关键帧与 LibTV 写入恢复。用
 - 分镜版本冻结且结构验收通过；镜内切点、节点边界、跨片段接链分别处理。
 - 归组表已出给作者看过；目标画布存在且已搬进项目空间。
 - 每个节点标了断点类型 N-A／N-B／N-C／N-D，`transition_note` 写清「从什么状态到什么状态、断在哪个动作」。
-- 读取运行时能力并记下 `contract_hash` 与 `fetched_at`；写入超时或结果未知先定向查询，**禁止重放**。
+- 读取运行时能力并记下 `contract_hash` 与 `fetched_at`；批次生成前过 `plan-validator check-models`（默认解析、白名单、授权覆盖、参数域）；写入超时或结果未知先定向查询，**禁止重放**。
 
 ## 执行流程
 1. 按连续性、共享约束与运行时能力组成/拆分节点，分配节点 ID 与覆盖镜（恰好一次）。
@@ -75,7 +75,7 @@ description: 画布归组、节点规划、关键帧与 LibTV 写入恢复。用
 3. 判定 KF：需要就设计起幅/落幅、构图与引用（M→S→C→P），多人接触用 ContactPoseSpec 固定部位与朝向。
 4. 画布：按归组判据算出几集一张，建画布 → 搬进项目空间 → 规划坐标（真实几何，三档尺寸，步长 900/600）。
 5. 建节点：先建 ≤5 个，回读坐标，全对再 run；按授权执行 create/update。
-6. 建视频节点前，提示词先走 `prompt` 的 `prompt-ir render`，引用头按槽位写。
+6. 建视频节点前取**受控提示词**：本地提示词包有 `ready/bound` 条目时直接取其 `bound_path` 正文（代号已绑真实 ID；绑定/过期用 `prompt-ir scan/bind`）；没有则回退 `prompt` 的 `prompt-ir render`，引用头按槽位写。缺包只**建议**回文本侧补，执行侧不临场创作；仅 `prompt_package.enforce=true` 时 scan 未过不建。
 7. 回读节点、坐标、尺寸、绑定与媒体引用；跑 `tv-integrity` 核验布局与文本 hash，并按 `imageListOrder` **反查编号**（边序先后不承载语义，不比顺序）。
 8. 需要冲击帧时只输出 ImpactFramePlan（锚点处截帧重绘），不预生成。
 
@@ -108,3 +108,4 @@ description: 画布归组、节点规划、关键帧与 LibTV 写入恢复。用
 - `执行外部写入或生成时` 读取 `references/write-recovery.md`。
 - `回读提示词、引用或媒体时` 读取 `references/text-integrity.md`。
 - `建视频节点前要核对引用头写法时` 读 `../prompt/references/reference-mode.md`。
+- `本地有提示词文件包、要取 bound 正文/绑代号/查过期时` 读取 `../prompt/references/package-workflow.md`（默认建议非强制）。

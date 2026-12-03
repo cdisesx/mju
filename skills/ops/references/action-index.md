@@ -39,19 +39,22 @@
 | **出 P 道具** | `asset` 卡的落位表 P 行 → `ledger/references/id-policies.md` §1.1 | ① 号是 `P<角色号>-<序号>`（不是 `R<角色号>-…`）吗？② 一件一卡、无人无手写了吗？③ `background:"opaque"` 传了吗？ |
 | **出 U 特效** | `asset/references/effect-classes.md` | ① 招式写进招式表了吗？② 纯黑底只画形状吗？③ 这是 A 级还是 B/C 级、形状会复现 ≥2 次吗？ |
 | **出 KF 关键帧** | `canvas` 卡的「落位与节点判定」（KF 四问）→ `canvas/references/node-validation.md` §2.1.1 | ① 四问有没有一个成立（不成立就该零帧）？② 是 `create_node(x,y,run=true)` 还是会落 `(0,0)` 的写法？③ 参考顺序是 M→S→C→P 吗？ |
-| **建视频节点** | **`prompt/references/reference-mode.md`**（槽位表／人物只许 C／声音行／台词情绪）→ `canvas/references/node-transition.md`（选首帧／关键帧模仿／尾帧，判 N-B 连镜）→ `canvas/references/capability.md` | ⓿ **参考清单过三检了吗**（graph 里有／`read_node` 可读／不报 `NODE_NOT_FOUND`；`bindingStatus=missing` 的先修）？**`人物：` 行挂的是 C 定妆图吗？出现 `R\d` 就是违规**——R 是人物封面，会把三张脸／环境背景／面部特写一起带进成片；角色只有 R 没 C，**先派生 C 再建节点**。① **`intent:"reference"`（全能参考）了吗**——不是「图片参考」？② 有台词的角色都挂 `声音：` 了吗（上限 3 个），台词写声纹号与情绪了吗？③ 槽位按需、顺序对吗（首帧→关键帧模仿→尾帧→平面布局→背景场景→人物→声音→群像→道具→特效）？④ 每张写了「不继承什么」？⑤ **有没有挂上游视频**（本剧一处不挂，要连续就出 KF）？ |
+| **分镜后批量出提示词包（建议，非硬门）** | `prompt/references/package-workflow.md` → `prompt/references/reference-mode.md`；`prompt-ir init-manifest/scan` | ① 分镜/节点计划已冻结、源 hash 记了吗？② 代号、C 定妆、声纹号都来自权威清单吗？③ 这是未绑真实 ID 的创作版，还是已 `bind` 的 bound 版——别手算 `Image/Mixed` 序号？ |
+| **建视频节点** | 有本地包先读 `prompt/references/package-workflow.md` 取 `bound` 正文 → **`prompt/references/reference-mode.md`**（槽位表／人物只许 C／声音行／台词情绪）→ `canvas/references/node-transition.md`（选首帧／关键帧模仿／尾帧，判 N-B 连镜）→ `canvas/references/capability.md` | ⓿ **参考清单过三检了吗**（graph 里有／`read_node` 可读／不报 `NODE_NOT_FOUND`；`bindingStatus=missing` 的先修）？**`人物：` 行挂的是 C 定妆图吗？出现 `R\d` 就是违规**——R 是人物封面，会把三张脸／环境背景／面部特写一起带进成片；角色只有 R 没 C，**先派生 C 再建节点**。① **`intent:"reference"`（全能参考）了吗**——不是「图片参考」？② 有台词的角色都挂 `声音：` 了吗（上限 3 个），台词写声纹号与情绪了吗？③ 槽位按需、顺序对吗（首帧→关键帧模仿→尾帧→平面布局→背景场景→人物→声音→群像→道具→特效）？④ 每张写了「不继承什么」？⑤ **有没有挂上游视频**（本剧一处不挂，要连续就出 KF）？ |
+| **选模型 / 批次生成授权** | `canvas/references/capability.md` §1–§7 → 跑 `plan-validator check-models` | ① 模型按「显式＞批次授权＞`model_preferences.defaults`」确定，且命中 `allowed` 吗（`enforce` 时空默认即停）？② `get_model` 契约读了吗——参数名、时长域、参考上限、模式逐项对过？③ 授权 `model`、`approved_node_ids`、任务数与预算覆盖本批节点、一批一模型吗？ |
 | **资产入库** | `ledger/references/lifecycle.md` §2.0／§2.1／§5.1 | ① 目标 folderId 的父级是本剧顶层吗？② 源节点是 `i-` 不是 `a-` 吗？③ 这是定版（纯净名）还是弃稿（带后缀）？ |
 | **改号 / 迁号** | `ledger/references/id-policies.md` §1.1／§5 | ① 新号的首字母是图片类型吗？② 按角色逐条核引用了吗（不许全局替换）？③ **改动落在 v4 还是 v3 区域**？ |
 | **声纹** | `prompt/references/voice-consistency.md` §3.6 | ① 号跟 R 同号吗？② 名字是 `Voice<RR> <角色>`（无后缀）吗？③ 入库到 `Voice 声纹` 分类了吗？ |
 | **改画风** | `asset/references/style-sop.md` → `asset/references/trials.md` | ① 这是新建、修改，还是只读已锁定的 profile？② 改的是 `style_prefix` 还是只改某一类的 `category_overrides`？③ 升 `style_version` 了吗、影响清单拉出来了吗？ |
 
-## 二、五条「不许跳过」的硬栅栏（比三问更硬）
+## 二、六条「不许跳过」的硬栅栏（比三问更硬）
 
 1. **没有 `status=approved` 的 StyleProfile，不许出任何图。**
 2. **图片提示词必须逐字复用 `prompt-ir card` 的 `card_text`**，手写画风＝与全局脱钩。
-3. **视频提示词必须走 `prompt-ir render`**。
+3. **视频提示词必须来自受控产物**：`prompt-ir render` 的 RenderResult，或经 `scan/bind` 的本地提示词包（`prompt/references/package-workflow.md`）；不许脱离槽位与画风规范临场手写。**「本地提示词文件」本身是建议流程，不是默认硬门**（仅 `--strict` 或 `prompt_package.enforce=true` 时阻断）。
 4. **S 图必须建在集画布**；资产面板只住 M／R／C／X／P／U／Voice。
 5. **视频节点 `人物：` 行只许挂 C 定妆图**，出现 `R\d` 即违规；角色只有 R 没 C，先派生 C 再建节点。
+6. **批次 `generate` 前必须过 `plan-validator check-models`**：白名单、授权模型一致、`approved_node_ids` 覆盖、CapabilityProfile 参数域；`model_preferences.enforce=true` 时缺项目默认即阻塞。只建不 run 的设计稿不要求生成授权，但参数仍须符合当前能力契约。
 
 ## 三、收尾必跑（每批结束，缺一项就是没做完）
 
@@ -64,6 +67,10 @@ verify → node_check → asset_check → guard → 时间码末值==时长 → 
 ```text
 IR 不过 → 不许建节点；board 台词超出时长 → 不许压台词，加时长或拆节点
 ```
+
+**生成前必跑（`generate`／run 之前）**：`plan-validator check-models --nodes <执行请求或节点清单> --authorization <批次生成授权> --capability <本批模型契约>`。默认模型解析、`allowed` 白名单、授权覆盖与一批一模型、时长/参考/模式参数域任一不过，就不许 run；缺 CapabilityProfile 时至少先过项目配置与授权一致性。详见 `canvas/references/capability.md` §7。
+
+**提示词包就绪检查（建议，非硬门）**：若本集走本地文件包，建节点前可跑 `prompt-ir scan --package-dir <dir> [--plan … --board … --style …]` 看 `missing/drafted/stale/modified/unresolved`。默认 `package_status=warn`、退出 0，只提示缺口并建议回文本侧补包，**执行侧不得临场创作正文**；`--strict` 或 `prompt_package.enforce=true` 时未就绪才阻断。代号→真实 ID 用 `bind` 派生 `bound/`，不覆盖创作源。
 
 **`text_diff`（2026-11-24 新增，没做等于没做完）**：把画布回读的 prompt 与源稿各做一次归一化——只把 `{{Image n}}`／`{{Audio n}}` **替换成 `<R>`**（两者各自独立计数，见 `canvas/references/text-integrity.md` §3.1）——然后**逐字比对**。差异非空 → 该节点判「未完成」。
 

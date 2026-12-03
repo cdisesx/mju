@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "prompt-package-manifest",
+  "description": "本地提示词文件包索引（C 方案：Markdown 创作为源，工具做解析、绑定与过期校验）。创建本地文件是建议流程，默认不构成硬门。",
+  "type": "object",
+  "required": ["schema", "ep", "items"],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": ["prompt-package/v1"]
+    },
+    "ep": { "type": "string" },
+    "root": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "defaults": { "type": "object" },
+    "sources": {
+      "type": "object",
+      "description": "包级权威源文件及其 hash，用于过期判定，如 board/plan/style/capability。",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "hash": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "description": "语义代号 -> 真实平台节点 id（i-/a-/v- 等）。创作版只写代号，执行侧绑定后回填。",
+      "additionalProperties": { "type": "string" }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "status"],
+        "properties": {
+          "id": { "type": "string", "description": "条目稳定 id，通常为集-节点，如 E68-N01。" },
+          "kind": {
+            "type": "string",
+            "enum": ["video", "kf", "scene", "layout", "prop", "effect", "character", "voice", "image", "other"]
+          },
+          "node_ref": { "type": ["string", "null"] },
+          "title": { "type": "string" },
+          "path": { "type": ["string", "null"], "description": "提示词文件相对包根路径；合辑文件时与 heading 联用。" },
+          "heading": { "type": ["string", "null"], "description": "合辑 Markdown 内的分节标题（如 N01）；为空表示整文件即该条目。" },
+          "bound_path": { "type": ["string", "null"], "description": "绑定真实 id 后派生的可粘贴正文文件，不覆盖创作源。" },
+          "model": { "type": ["string", "null"] },
+          "duration_ms": { "type": ["integer", "null"] },
+          "status": {
+            "type": "string",
+            "enum": ["missing", "drafted", "bound", "ready", "stale", "modified"],
+            "description": "missing=计划有但无文件；drafted=创作版代号未绑定；bound=已替换真实 id；ready=绑定且校验通过未过期；stale=上游 hash 变化；modified=创作文件被改后未重新绑定。"
+          },
+          "placeholders": { "type": "array", "items": { "type": "string" } },
+          "unresolved": { "type": "array", "items": { "type": "string" } },
+          "draft_hash": { "type": ["string", "null"] },
+          "text_hash": { "type": ["string", "null"], "description": "最终将写入节点的正文 hash，用于 text_diff。" },
+          "source_hashes": { "type": "object" },
+          "snapshot_ref": { "type": ["string", "null"] },
+          "bound_at": { "type": ["string", "null"] },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

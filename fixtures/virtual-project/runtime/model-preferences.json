@@ -1,0 +1,16 @@
+{
+  "enforce": false,
+  "allowed": [
+    "model-a",
+    "model-b",
+    "model-video"
+  ],
+  "defaults": {
+    "kf": "model-a",
+    "asset": "model-b",
+    "image": "model-b",
+    "video": "model-video",
+    "default": null
+  },
+  "parameters": {}
+}

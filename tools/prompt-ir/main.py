@@ -4,8 +4,8 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common.core import (ToolError, artifact, atomic_json, canonical, digest, load_json, minimal_diff,
-                         run_command, text_hash)
+from common.core import (ToolError, artifact, atomic_json, atomic_text, canonical, digest, load_json,
+                         minimal_diff, now, run_command, text_hash)
 
 REQUIRED = ["ir_version", "node_ref", "style_ref", "semantic_mode", "refs", "blocks", "dialogue",
             "primary_critical_check_ref", "global_constraints", "negative", "negative_policy", "content_policy_ref", "provenance"]
@@ -330,6 +330,520 @@ def cmd_snapshot(args):
     return {"rendered_text_hash": snapshot["rendered_text_hash"], "artifact": artifact("prompt-snapshot", ir["node_ref"], args.out, "prompt-ir")}
 
 
+# ---------------------------------------------------------------------------
+# 本地提示词文件包（C 方案：Markdown 创作为源 + manifest 索引）
+#
+# 定位：文本侧（更强模型）在分镜/计划冻结后「建议」把图/视频提示词落成本地文件；
+# 执行侧建节点前可 scan 就绪度、用 bind 把语义代号换成真实平台 ID。
+# 默认是软流程：缺文件/未绑定/过期只告警（package_status=warn，退出 0）；
+# 只有 --strict 或 project.prompt_package.enforce=true 才以非零退出阻断。
+# ---------------------------------------------------------------------------
+
+PKG_SCHEMA = "prompt-package/v1"
+META_RE = re.compile(r"\A\s*<!--\s*prompt-meta\s*\n(.*?)\n\s*-->\s*(?:\r?\n)?", re.S)
+NODE_PH_RE = re.compile(r"\{\{\s*Node\s+([^{}]+?)\s*\}\}")
+MIXED_RE = re.compile(r"\{\{\s*Mixed\b")
+# 平台真实节点 id：单/双字母类型前缀 + 连字符 + 8 位以上随机串（i-xxx / a-xxx / v-xxx）。
+REAL_ID_RE = re.compile(r"^[a-z]{1,3}-[A-Za-z0-9]{8,}$")
+EP_RE = re.compile(r"E0*(\d+)", re.I)
+NODE_RE = re.compile(r"N0*(\d+)", re.I)
+KIND_PREFIX = {"video": "VP", "kf": "KF", "scene": "SC", "layout": "L", "prop": "P",
+               "effect": "U", "character": "C", "voice": "Voice", "image": "IMG",
+               "group": "G", "other": "P"}
+FNAME_KIND = [("VP", "video"), ("KF", "kf"), ("SC", "scene"), ("VOICE", "voice"),
+              ("L", "layout"), ("U", "effect"), ("P", "prop"), ("G", "group"), ("C", "character")]
+SKIP_DIRS = {"bound", ".git", "node_modules", "__pycache__"}
+
+
+def pkg_paths(args):
+    manifest = getattr(args, "manifest", None)
+    pkgdir = getattr(args, "package_dir", None)
+    if manifest:
+        mp = Path(manifest)
+        return mp.parent, mp
+    if pkgdir:
+        d = Path(pkgdir)
+        return d, d / "manifest.json"
+    raise ToolError("missing_argument", "需要 --package-dir 或 --manifest")
+
+
+def norm_ep(value):
+    if value is None:
+        return ""
+    m = EP_RE.search(str(value))
+    return f"E{int(m.group(1))}" if m else str(value)
+
+
+def node_num(value):
+    if value is None:
+        return None
+    m = NODE_RE.search(str(value))
+    return int(m.group(1)) if m else None
+
+
+def item_id(ep, node_ref):
+    n = node_num(node_ref)
+    tail = f"N{n:02d}" if n is not None else str(node_ref)
+    return f"{ep or 'LOCAL'}-{tail}"
+
+
+def strip_meta(text):
+    m = META_RE.match(text or "")
+    return text[m.end():] if m else (text or "")
+
+
+def _heading_level(line):
+    m = re.match(r"^(#{1,6})\s+(.*\S)\s*$", line)
+    return (len(m.group(1)), m.group(2)) if m else (None, None)
+
+
+def extract_section(text, heading):
+    """heading 为空→整篇（剥 meta）；否则抽取匹配 N 号/标题包含的那一节正文（不含标题行）。"""
+    text = strip_meta(text)
+    if not heading:
+        return text.strip("\n") + "\n"
+    target = node_num(heading)
+    lines = text.splitlines()
+    start = level = None
+    for i, line in enumerate(lines):
+        lv, title = _heading_level(line)
+        if lv is None:
+            continue
+        hit = (target is not None and node_num(title) == target) or (str(heading).strip() in title)
+        if hit:
+            start, level = i + 1, lv
+            break
+    if start is None:
+        return None
+    out = []
+    for line in lines[start:]:
+        lv, _ = _heading_level(line)
+        if lv is not None and lv <= level:
+            break
+        out.append(line)
+    return "\n".join(out).strip("\n") + "\n"
+
+
+def iter_node_sections(text):
+    """枚举合辑 Markdown 里所有标题含 N 号的节：(num, title, body)。"""
+    text = strip_meta(text)
+    lines = text.splitlines()
+    heads = []
+    for i, line in enumerate(lines):
+        lv, title = _heading_level(line)
+        if lv is not None and node_num(title) is not None:
+            heads.append((i, lv, title, node_num(title)))
+    for idx, (start, lv, title, num) in enumerate(heads):
+        end = len(lines)
+        for j in range(start + 1, len(lines)):
+            lv2, _ = _heading_level(lines[j])
+            if lv2 is not None and lv2 <= lv:
+                end = j
+                break
+        body = "\n".join(lines[start + 1:end]).strip("\n") + "\n"
+        yield num, title, body
+
+
+def body_of(pkgdir, item):
+    rel = item.get("path")
+    if not rel:
+        return None, None
+    path = Path(rel) if Path(rel).is_absolute() else pkgdir / rel
+    if not path.is_file():
+        return path, None
+    raw = path.read_text(encoding="utf-8-sig")
+    return path, extract_section(raw, item.get("heading"))
+
+
+def placeholders_of(body):
+    return sorted({m.group(1).strip() for m in NODE_PH_RE.finditer(body or "")})
+
+
+def is_real_node_id(token):
+    return bool(REAL_ID_RE.match(str(token).strip()))
+
+
+def source_hashes(board=None, plan=None, style=None, capability=None):
+    out = {}
+    for kind, path in (("board", board), ("plan", plan), ("style", style), ("capability", capability)):
+        if path:
+            out[kind] = {"path": str(path), "hash": digest(load_json(path))}
+    return out
+
+
+def infer_file_kind(stem):
+    upper = stem.upper()
+    for prefix, kind in FNAME_KIND:
+        if upper.startswith(prefix):
+            return kind
+    return "other"
+
+
+def scan_disk_files(pkgdir, ep, split_headings):
+    found = []
+    for path in sorted(pkgdir.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in (".md", ".txt"):
+            continue
+        rel_parts = path.relative_to(pkgdir).parts
+        if any(part in SKIP_DIRS for part in rel_parts):
+            continue
+        if path.name.endswith(".bak") or ".bak-" in path.name:
+            continue
+        rel = path.relative_to(pkgdir).as_posix()
+        kind = infer_file_kind(path.stem)
+        fep = norm_ep(EP_RE.search(path.name).group(0)) if EP_RE.search(path.name) else ep
+        raw = path.read_text(encoding="utf-8-sig")
+        if split_headings:
+            for num, title, body in iter_node_sections(raw):
+                found.append({"id": item_id(fep, f"N{num}"), "kind": kind if kind != "other" else "video",
+                              "path": rel, "heading": title, "title": title, "body": body})
+            continue
+        # typed 布局：只收类型前缀明确的单节点/母版文件，跳过 README、01_资产清单、02_分镜等。
+        if kind == "other":
+            continue
+        nm = NODE_RE.search(path.stem)
+        node_ref = f"N{nm.group(1)}" if nm else path.stem
+        found.append({"id": item_id(fep, node_ref), "kind": kind, "path": rel,
+                      "heading": None, "title": path.stem, "body": strip_meta(raw)})
+    return found
+
+
+def cmd_init_manifest(args):
+    pkgdir, mp = pkg_paths(args)
+    pkgdir.mkdir(parents=True, exist_ok=True)
+    existing = load_json(mp) if mp.is_file() else {"schema": PKG_SCHEMA, "items": [], "bindings": {}}
+    ep = norm_ep(args.ep or existing.get("ep") or (pkgdir.name if EP_RE.search(pkgdir.name) else ""))
+    sources = existing.get("sources", {})
+    sources.update(source_hashes(args.board, args.plan, args.style, args.capability))
+    src_hash = {k: v["hash"] for k, v in sources.items() if isinstance(v, dict) and v.get("hash")}
+
+    by_id = {it["id"]: it for it in existing.get("items", [])}
+    order = []
+
+    def ensure(iid, **kw):
+        it = by_id.get(iid)
+        if it is None:
+            it = {"id": iid, "kind": "video", "node_ref": None, "title": "", "path": None,
+                  "heading": None, "bound_path": None, "model": None, "duration_ms": None,
+                  "status": "missing", "placeholders": [], "unresolved": [], "draft_hash": None,
+                  "text_hash": None, "source_hashes": {}, "snapshot_ref": None,
+                  "bound_at": None, "notes": ""}
+            by_id[iid] = it
+        for key, value in kw.items():
+            if value is not None:
+                it[key] = value
+        if iid not in order:
+            order.append(iid)
+        return it
+
+    if args.plan:
+        plan = load_json(args.plan)
+        for node in plan.get("nodes", []):
+            nid = node.get("node_id")
+            ensure(item_id(ep, nid), kind="video", node_ref=nid,
+                   duration_ms=node.get("duration_ms"), source_hashes=dict(src_hash))
+
+    for f in scan_disk_files(pkgdir, ep, args.split_headings):
+        it = ensure(f["id"], kind=f["kind"], path=f["path"], heading=f.get("heading"),
+                    title=f.get("title", ""))
+        if f.get("body") is not None and not it.get("draft_hash"):
+            it["draft_hash"] = text_hash(f["body"])
+            it["placeholders"] = placeholders_of(f["body"])
+            if it.get("status") in (None, "missing"):
+                it["status"] = "drafted"
+
+    for iid in by_id:  # 保留手工条目与既有顺序
+        if iid not in order:
+            order.append(iid)
+
+    manifest = {"schema": PKG_SCHEMA, "ep": ep, "root": ".", "updated_at": now(),
+                "defaults": existing.get("defaults", {}), "sources": sources,
+                "bindings": existing.get("bindings", {}), "items": [by_id[i] for i in order]}
+    out = Path(args.out) if args.out else mp
+    atomic_json(out, manifest)
+    counts = {}
+    for it in manifest["items"]:
+        counts[it["status"]] = counts.get(it["status"], 0) + 1
+    return {"ep": ep, "items": len(manifest["items"]), "counts": counts,
+            "manifest": str(out.resolve()),
+            "artifact": artifact("prompt-package", ep or "package", out, "prompt-ir")}
+
+
+def load_package(args):
+    pkgdir, mp = pkg_paths(args)
+    if not mp.is_file():
+        raise ToolError("manifest_not_found", f"未找到 {mp}；先运行 init-manifest")
+    return pkgdir, mp, load_json(mp)
+
+
+def refresh_sources(args, manifest, pkgdir):
+    sources = dict(manifest.get("sources", {}))
+    sources.update(source_hashes(getattr(args, "board", None), getattr(args, "plan", None),
+                                 getattr(args, "style", None), getattr(args, "capability", None)))
+    for kind, info in list(sources.items()):
+        explicit = getattr(args, kind, None)
+        if explicit or not isinstance(info, dict) or not info.get("path"):
+            continue
+        candidate = Path(info["path"])
+        if not candidate.is_absolute():
+            for base in (pkgdir, pkgdir.parent):
+                if (base / info["path"]).exists():
+                    candidate = base / info["path"]
+                    break
+        if candidate.is_file():
+            try:
+                sources[kind] = {"path": info["path"], "hash": digest(load_json(candidate))}
+            except ToolError:
+                pass
+    return sources
+
+
+def evaluate_items(pkgdir, manifest, sources):
+    bindings = manifest.get("bindings", {})
+    current = {k: v.get("hash") for k, v in sources.items() if isinstance(v, dict) and v.get("hash")}
+    results = []
+    for it in manifest.get("items", []):
+        issues = []
+        body = None
+        rel = it.get("path")
+        if not rel:
+            issues.append(("missing_file", "未登记提示词文件路径"))
+        else:
+            _, body = body_of(pkgdir, it)
+            if body is None:
+                where = f"{rel}" + (f"#{it.get('heading')}" if it.get("heading") else "")
+                issues.append(("missing_file", f"提示词文件或分节不存在: {where}"))
+
+        placeholders = placeholders_of(body) if body is not None else list(it.get("placeholders", []))
+        unresolved, mixed = [], False
+        if body is not None:
+            if MIXED_RE.search(body):
+                mixed = True
+                issues.append(("mixed_placeholder", "出现 {{Mixed n}} 手写编号痕迹，须整篇改为 {{Node <id>}}"))
+            for tok in placeholders:
+                if is_real_node_id(tok):
+                    continue
+                if is_real_node_id(bindings.get(tok, "")):
+                    continue
+                unresolved.append(tok)
+            if unresolved:
+                issues.append(("unbound_placeholder", "代号未绑定真实 ID: " + "、".join(unresolved[:12])))
+            if it.get("draft_hash") and text_hash(body) != it["draft_hash"]:
+                issues.append(("prompt_modified", "创作文件已修改但未重新绑定（draft_hash 不一致）"))
+
+        stale_sources = []
+        old_hashes = it.get("source_hashes") or {}
+        pkg_sources = manifest.get("sources", {})
+        for kind, new_hash in current.items():
+            old_hash = old_hashes.get(kind)
+            if not old_hash and isinstance(pkg_sources.get(kind), dict):
+                old_hash = pkg_sources[kind].get("hash")
+            if old_hash and old_hash != new_hash:
+                stale_sources.append(kind)
+        if stale_sources:
+            issues.append(("stale_source", "上游变更需复核: " + ",".join(stale_sources)))
+
+        codes = {c for c, _ in issues}
+        if "missing_file" in codes:
+            status = "missing"
+        elif "stale_source" in codes:
+            status = "stale"
+        elif "prompt_modified" in codes:
+            status = "modified"
+        elif unresolved or mixed:
+            status = "drafted"
+        elif it.get("bound_path"):
+            bound_file = pkgdir / it["bound_path"]
+            status = "ready" if bound_file.is_file() and not stale_sources else "bound"
+        else:
+            status = "drafted"
+
+        results.append({"id": it["id"], "kind": it.get("kind"), "node_ref": it.get("node_ref"),
+                        "status": status, "path": rel, "heading": it.get("heading"),
+                        "bound_path": it.get("bound_path"), "placeholders": placeholders,
+                        "unresolved": unresolved, "mixed": mixed, "stale_sources": stale_sources,
+                        "issues": [{"code": c, "message": m} for c, m in issues]})
+    return results
+
+
+def cmd_scan_package(args):
+    pkgdir, mp, manifest = load_package(args)
+    sources = refresh_sources(args, manifest, pkgdir)
+    results = evaluate_items(pkgdir, manifest, sources)
+    counts = {}
+    for r in results:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    incomplete = [r for r in results if r["status"] in ("missing", "stale", "modified", "drafted")]
+
+    enforce = bool(getattr(args, "strict", False))
+    project_config = getattr(args, "project_config", None)
+    if project_config:
+        cfg = load_json(project_config)
+        enforce = enforce or bool((cfg.get("prompt_package") or {}).get("enforce"))
+
+    if enforce and incomplete:
+        detail = "；".join(f"{r['id']}:{r['status']}" for r in incomplete[:20])
+        raise ToolError("prompt_package_incomplete", f"提示词包未就绪（{len(incomplete)} 项）：{detail}")
+
+    if getattr(args, "sync", False):
+        by_id = {r["id"]: r for r in results}
+        for it in manifest.get("items", []):
+            r = by_id[it["id"]]
+            it["status"] = r["status"]
+            it["placeholders"] = r["placeholders"]
+            it["unresolved"] = r["unresolved"]
+        manifest["updated_at"] = now()
+        atomic_json(mp, manifest)
+
+    report = {"schema": PKG_SCHEMA, "ep": manifest.get("ep"),
+              "package_status": "warn" if incomplete else "pass", "recommended": True,
+              "enforce": enforce, "counts": counts, "items": results}
+    if getattr(args, "out", None):
+        atomic_json(args.out, report)
+    return {"ep": manifest.get("ep"), "package_status": report["package_status"], "enforce": enforce,
+            "counts": counts, "incomplete": len(incomplete),
+            "issue_count": sum(len(r["issues"]) for r in results), "items": results,
+            "report": str(Path(args.out).resolve()) if getattr(args, "out", None) else None,
+            "manifest": str(mp.resolve())}
+
+
+def _selected_items(manifest, wanted):
+    selected = []
+    wanted_nums = set()
+    for w in wanted:
+        n = node_num(w)
+        if n is not None:
+            wanted_nums.add(n)
+    for it in manifest.get("items", []):
+        if it.get("status") == "missing" or not it.get("path"):
+            continue
+        if not wanted:
+            selected.append(it)
+            continue
+        n = node_num(it.get("node_ref")) or node_num(it["id"])
+        if it["id"] in wanted or it.get("node_ref") in wanted or (n is not None and n in wanted_nums):
+            selected.append(it)
+    return selected
+
+
+def cmd_bind_package(args):
+    pkgdir, mp, manifest = load_package(args)
+    bindings = dict(manifest.get("bindings", {}))
+    if getattr(args, "bindings", None):
+        bindings.update(load_json(args.bindings))
+    for kv in (getattr(args, "set", None) or []):
+        if "=" not in kv:
+            raise ToolError("invalid_binding", f"--set 应为 代号=真实ID：{kv}")
+        key, value = kv.split("=", 1)
+        bindings[key.strip()] = value.strip()
+
+    selected = _selected_items(manifest, getattr(args, "node", None) or [])
+    if not selected:
+        raise ToolError("no_items", "没有可绑定的条目（先 init-manifest 并准备提示词文件）")
+
+    planned = []
+    for it in selected:
+        _, body = body_of(pkgdir, it)
+        if body is None:
+            raise ToolError("prompt_file_missing", f"{it['id']}: {it.get('path')}")
+        unresolved = []
+
+        def repl(match):
+            token = match.group(1).strip()
+            if is_real_node_id(token):
+                return f"{{{{Node {token}}}}}"
+            real = bindings.get(token)
+            if real and is_real_node_id(real):
+                return f"{{{{Node {real}}}}}"
+            unresolved.append(token)
+            return match.group(0)
+
+        bound = NODE_PH_RE.sub(repl, body)
+        planned.append((it, bound, sorted(set(unresolved)), bool(MIXED_RE.search(bound))))
+
+    if getattr(args, "strict", False):
+        bad = [(it["id"], u, mx) for it, _, u, mx in planned if u or mx]
+        if bad:
+            raise ToolError("prompt_unbound",
+                            "；".join(f"{i} 未解析={u} mixed={mx}" for i, u, mx in bad[:10]))
+
+    outdir = pkgdir / (getattr(args, "out_dir", None) or "bound")
+    outdir.mkdir(parents=True, exist_ok=True)
+    bound_count = 0
+    all_unresolved, mixed_ids = {}, []
+    for it, bound, unresolved, mixed in planned:
+        prefix = KIND_PREFIX.get(it.get("kind"), "P")
+        target = outdir / f"{prefix}-{it['id']}.txt"
+        text = bound if bound.endswith("\n") else bound + "\n"
+        atomic_text(target, text)
+        it["bound_path"] = target.relative_to(pkgdir).as_posix()
+        it["placeholders"] = placeholders_of(text)
+        it["unresolved"] = unresolved
+        it["text_hash"] = text_hash(text)
+        it["bound_at"] = now()
+        it["status"] = "drafted" if (unresolved or mixed) else "bound"
+        if mixed:
+            mixed_ids.append(it["id"])
+        if unresolved:
+            all_unresolved[it["id"]] = unresolved
+        else:
+            bound_count += 1
+
+    manifest["bindings"] = bindings
+    manifest["updated_at"] = now()
+    atomic_json(mp, manifest)
+    return {"bound": bound_count, "items": len(planned), "unresolved": all_unresolved,
+            "mixed": mixed_ids, "bound_dir": str(outdir.resolve()),
+            "artifact": artifact("prompt-bound", manifest.get("ep") or "package", mp, "prompt-ir")}
+
+
+def cmd_export(args):
+    if getattr(args, "manifest", None):
+        pkgdir, _, manifest = load_package(argparse.Namespace(manifest=args.manifest, package_dir=None))
+        if not getattr(args, "node", None):
+            raise ToolError("missing_argument", "--manifest 导出需要 --node")
+        nn = node_num(args.node)
+        item = next((x for x in manifest["items"]
+                     if x["id"] == args.node or x.get("node_ref") == args.node
+                     or (nn is not None and (node_num(x.get("node_ref")) == nn or node_num(x["id"]) == nn))), None)
+        if item is None:
+            raise ToolError("item_not_found", f"manifest 中找不到节点: {args.node}")
+        rel = item.get("bound_path") or item.get("path")
+        if not rel:
+            raise ToolError("no_prompt_file", f"{args.node} 尚未登记提示词文件")
+        path = pkgdir / rel
+        if not path.is_file():
+            raise ToolError("prompt_file_missing", str(path))
+        raw = path.read_text(encoding="utf-8-sig")
+        is_bound = bool(item.get("bound_path") and rel == item.get("bound_path"))
+        body = strip_meta(raw) if is_bound else extract_section(raw, item.get("heading"))
+    else:
+        if not getattr(args, "input", None):
+            raise ToolError("missing_argument", "需要 --input，或 --manifest + --node")
+        path = Path(args.input)
+        if path.suffix.lower() == ".json":
+            data = load_json(path)
+            body = data.get("text")
+            if body is None:
+                raise ToolError("no_text_field", f"{path} 不是 RenderResult（缺 text 字段）")
+        else:
+            body = path.read_text(encoding="utf-8-sig")
+        if getattr(args, "strip_meta", True):
+            body = strip_meta(body)
+
+    if not body.endswith("\n"):
+        body += "\n"
+    atomic_text(args.out, body)
+    return {"out": str(Path(args.out).resolve()), "chars": len(body), "text_hash": text_hash(body),
+            "artifact": artifact("prompt-text", getattr(args, "node", None) or "export",
+                                 args.out, "prompt-ir")}
+
+
+def _add_pkg_location(parser):
+    parser.add_argument("--package-dir")
+    parser.add_argument("--manifest")
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -359,8 +873,49 @@ def main():
     sp.add_argument("--external-node", action="append")
     sp.add_argument("--media", action="append")
     sp.add_argument("--out", required=True)
+
+    # 本地提示词文件包（建议流程，默认不阻断）
+    sp = sub.add_parser("init-manifest", help="从节点计划与已落盘提示词文件生成/更新 manifest")
+    _add_pkg_location(sp)
+    sp.add_argument("--ep")
+    sp.add_argument("--plan")
+    sp.add_argument("--board")
+    sp.add_argument("--style")
+    sp.add_argument("--capability")
+    sp.add_argument("--split-headings", action="store_true", help="把 03/05 这类按 ## N01 分节的合辑拆成条目")
+    sp.add_argument("--out")
+
+    sp = sub.add_parser("scan", aliases=["check-package"], help="检查提示词包缺失/未绑定/过期；默认只告警")
+    _add_pkg_location(sp)
+    sp.add_argument("--plan")
+    sp.add_argument("--board")
+    sp.add_argument("--style")
+    sp.add_argument("--capability")
+    sp.add_argument("--project-config", help="读取 prompt_package.enforce 决定是否硬阻断")
+    sp.add_argument("--strict", action="store_true", help="未就绪即非零退出（默认 warn，退出 0）")
+    sp.add_argument("--sync", action="store_true", help="把计算出的状态/占位回写 manifest")
+    sp.add_argument("--out")
+
+    sp = sub.add_parser("bind", help="把语义代号替换为真实节点 ID，派生 bound 正文（不覆盖创作源）")
+    _add_pkg_location(sp)
+    sp.add_argument("--bindings", help="代号->真实ID 的 JSON 映射文件")
+    sp.add_argument("--set", action="append", help="追加单个映射，形如 KF60-01=i-xxx，可重复")
+    sp.add_argument("--node", action="append", help="只绑定指定节点（id/node_ref/N 号），可重复")
+    sp.add_argument("--out-dir", default="bound")
+    sp.add_argument("--strict", action="store_true", help="存在未解析代号或 Mixed 时不写文件并报错")
+
+    sp = sub.add_parser("export", help="从 RenderResult JSON 或提示词包条目导出纯正文 .txt/.md")
+    sp.add_argument("--input")
+    sp.add_argument("--manifest")
+    sp.add_argument("--node")
+    sp.add_argument("--out", required=True)
+    sp.add_argument("--keep-meta", dest="strip_meta", action="store_false")
+    sp.set_defaults(strip_meta=True)
+
     args = parser.parse_args()
-    handlers = {"validate": cmd_validate, "card": cmd_card, "render": cmd_render, "diff": cmd_diff, "snapshot": cmd_snapshot}
+    handlers = {"validate": cmd_validate, "card": cmd_card, "render": cmd_render, "diff": cmd_diff,
+                "snapshot": cmd_snapshot, "init-manifest": cmd_init_manifest, "scan": cmd_scan_package,
+                "check-package": cmd_scan_package, "bind": cmd_bind_package, "export": cmd_export}
     return run_command(lambda: handlers[args.command](args))
 
 

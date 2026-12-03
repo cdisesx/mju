@@ -14,7 +14,7 @@ def test_id(test):
 
 def main():
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(AcceptanceTests)
-    expected = {f"L{i:02d}" for i in range(1,7)} | {f"F{i:02d}" for i in range(1,17)} | {f"R{i:02d}" for i in range(1,13)} | {f"T{i:02d}" for i in range(1,32)} | {f"S{i:02d}" for i in range(1,6)} | {f"C{i:02d}" for i in range(1,16)}
+    expected = {f"L{i:02d}" for i in range(1,7)} | {f"F{i:02d}" for i in range(1,17)} | {f"R{i:02d}" for i in range(1,13)} | {f"T{i:02d}" for i in range(1,38)} | {f"S{i:02d}" for i in range(1,6)} | {f"C{i:02d}" for i in range(1,16)}
     actual = {test_id(t) for t in suite}
     if actual != expected:
         print(json.dumps({"status":"fail","missing":sorted(expected-actual),"extra":sorted(actual-expected)}, ensure_ascii=False))

@@ -2,7 +2,7 @@
 
 ## 模块定位
 
-本技能**只生产文本**（IR → render → snapshot），写到画布上是 canvas 的事。节点衔接（transition、首帧来源、断点类型）归 canvas，本卡只消费结论。
+本技能**只生产文本**（IR → render → snapshot），写到画布上是 canvas 的事。节点衔接（transition、首帧来源、断点类型）归 canvas，本卡只消费结论。分镜/计划冻结后，还**建议**把提示词批量落成本地 Markdown/TXT 文件包（语义代号占位），供执行侧绑定后建节点——这是推荐交接载体，不是新硬门。
 
 ## 什么时候使用
 
@@ -10,6 +10,7 @@
 - 按需选择引用头槽位、挂资产引用。
 - 给角色挂声纹、写情绪。
 - 确定性渲染、出快照与差异。
+- 分镜后批量产出/维护本地提示词文件包（`init-manifest/scan/bind/export`，建议非强制）。
 
 ## 动手前三问
 
@@ -79,11 +80,23 @@
 4. 按 StyleProfile 框架确定性 render，绑定留到执行期。
 5. 保存 rendered_text_hash 与快照，引用一致性靠编号反查。
 6. 修改后生成最小 diff，未变化不重渲染。
+7. **（建议）落本地提示词包**：分镜冻结后可批量写 Markdown（代号占位），用 `init-manifest` 建清单、`scan` 查缺口/过期、`bind` 派生真实 ID 版、`export` 导出纯正文。
+
+## 本地提示词文件包（建议，非硬门）
+
+适合"强模型在文本侧批量写、快模型在执行侧建节点"的分工，也适合像 `E68炼丹大比/` 那样的离线规划包（`03_关键帧提示词.md`、`05_视频节点提示词.md` + 台账）。
+
+- **两级产物**：创作版写语义代号（`{{Node KF60-01}}`、`{{Node 苏沐雪C}}`、`{{Node Voice105}}`）；资产/声纹上画布拿到真实 ID 后，`bind` 派生 `bound/` 执行版，**不覆盖创作源**。
+- **状态机**：`missing → drafted → bound → ready`，上游变更为 `stale`、手改文件为 `modified`；`{{Mixed n}}` 任何时候都是缺陷。
+- **默认不阻断**：`scan` 有缺口也只 `package_status=warn`、退出 0；`--strict` 或 `prompt_package.enforce=true` 才以 `prompt_package_incomplete` 失败。
+- **不替代既有硬规则**：图片画风仍逐字复用 `card`、IR 路线仍过 `validate --strict`、写入后仍做 `text_diff`；`scan` 管文件/绑定/时效，不替代 IR 全量语义校验。
+
+完整目录约定、命令与配置见 [本地提示词文件包工作流](本地提示词文件包工作流.md)。
 
 ## 输入 / 输出
 
 - **输入**：NodeContract、StyleProfile、ReferenceSemantics、DialogueCue/SoundCue、CapabilityProfile、资产节点引用。
-- **输出**：PromptIR、RenderResult、PromptSnapshot、PromptDiff、验收交接。
+- **输出**：PromptIR、RenderResult、PromptSnapshot、PromptDiff、PromptPackageManifest（可选）、BoundPromptText（可选）、验收交接。
 
 ## 默认与禁区
 
@@ -105,7 +118,7 @@
 
 ## 对应工具与参考
 
-- 工具：`prompt-ir`（validate/card/render/diff/snapshot）。
-- 参考：`reference-mode`、`prompt-ir`、`rendering`、`voice-consistency`、`acceptance-handoff`。
-- 配置节：`prompt_profile`、`audio_policy`、`content_policy`。
+- 工具：`prompt-ir`（validate/card/render/diff/snapshot；包管理 init-manifest/scan(check-package)/bind/export）。
+- 参考：`reference-mode`、`prompt-ir`、`rendering`、`voice-consistency`、`acceptance-handoff`、`package-workflow`。
+- 配置节：`prompt_profile`、`prompt_package`、`audio_policy`、`content_policy`。
 - Schema：`prompt/`。

@@ -51,6 +51,34 @@ def load_json(path):
         raise ToolError("invalid_json", f"JSON 解析失败: {path}: {e}", refs=[str(path)])
 
 
+def load_structured(path):
+    """加载 JSON；直接读 YAML 时按需导入 PyYAML（可选依赖，核心工具仍零第三方依赖）。
+
+    没有安装 PyYAML 却传入 .yaml/.yml 时，报 yaml_unavailable 并给出可操作指引，
+    而不是静默当成空配置。
+    """
+    path = Path(path)
+    if path.suffix.lower() not in (".yaml", ".yml"):
+        return load_json(path)
+    try:
+        import yaml  # type: ignore
+    except ImportError:
+        raise ToolError(
+            "yaml_unavailable",
+            f"直接读取 YAML 需要可选依赖 PyYAML: {path}；可 `pip install pyyaml`，"
+            "或把对应配置段（如 runtime.model_preferences）另存为 JSON 传入。"
+            "工具核心不依赖 YAML。",
+            refs=[str(path)],
+        )
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        raise ToolError("not_found", f"文件不存在: {path}", refs=[str(path)])
+    except Exception as e:  # yaml.YAMLError 等
+        raise ToolError("invalid_yaml", f"YAML 解析失败: {path}: {e}", refs=[str(path)])
+    return data if data is not None else {}
+
+
 LOCAL_MARKERS_FILE = ".local-markers.json"
 
 

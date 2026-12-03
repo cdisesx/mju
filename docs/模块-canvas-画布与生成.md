@@ -52,11 +52,23 @@
 - 建 4 个（≤5）不 run → 回读 position → 全对才 run；禁用 sleep 等落位。重叠判据 `|Δx|<622 且 |Δy|<350` 必须为 0。
 - 新层往 x 上加（y=10000 会被钳到原点）；同画布并发 ≤2，否则 REVISION_CONFLICT。
 
-### 5. 模型与生成预算
+### 5. 模型选择、模型门与生成预算
 
-- 模型参数来自当前运行时契约：KF-* 用 5-5、资产图用 5.0-pro、视频默认 star-video2-fast 720p 整数 4–15s。
-- 模式一律全能参考，换模型不改模式：先 create 落 mixed2video，再 update_node(model=…) 切。
+模型不是写死的出厂默认，而是按优先级解析、以实时能力契约为准：
+
+1. 节点显式 `model`（或 `--model`）；
+2. 批次生成授权 `generation-authorization.model`；
+3. `project.yaml` 的 `runtime.model_preferences.defaults`（`kf`/`asset`/`image`/`video`/`default`）；
+4. 仍为空：非 `enforce` 时告警并按 `get_model` 契约显式选模，`enforce: true` 直接阻塞。
+
+`allowed` 非空时，节点、授权、CapabilityProfile 的模型都必须在白名单内。建节点前可按用途解析默认，批次 `generate` 前用 `plan-validator check-models` 校验授权覆盖、一批一模型、时长/参考/模式参数域（命令与错误码见[工具手册](工具使用手册.md)）。
+
+![模型选择与配置读取链路](images/flow-model-selection.png)
+
+- 参数（字段名、分辨率、时长区间、参考上限、模式）一律以当前 `get_model` 的 CapabilityProfile 为准；经验起点（KF 用 5-5、资产图用 5.0-pro、视频常用 star-video2-fast 720p 整数 4–15s）只是未配置时的参考，不是项目承诺。
+- 模式一律全能参考，换模型不改模式：先 create 落 mixed2video，再 update_node(model=…) 切；详见 `skills/canvas/references/capability.md`。
 - 预算：单节点 ≤2 次（第 3 次须作者点头）；单集 ≤ 有帧数+3；整批 ≤ Σ帧数×1.5。同一提示词同一节点跑两次不对，是判词或参考图问题。
+- 真实建节点与生成通过 LibTV MCP 连接器执行，接入与调用序列见 [LibTV MCP 真实调度指南](LibTV-MCP真实调度指南.md)。
 
 ### 6. 节点冻结与跨画布
 
@@ -70,7 +82,7 @@
 3. 判定 KF：需要就设计起幅/落幅、构图与引用（M→S→C→P），多人接触用 ContactPoseSpec 固定部位与朝向。
 4. 按归组判据算几集一张，建画布 → 搬进项目空间 → 规划坐标（真实几何，三档尺寸，步长 900/600）。
 5. 建节点：先建 ≤5 个回读坐标，全对再 run；按授权执行 create/update。
-6. 建视频节点前提示词先走 prompt-ir render，引用头按槽位写。
+6. 建视频节点前取**受控提示词**：本地提示词包有 `ready/bound` 条目时直接读其 `bound_path` 正文（代号已绑真实 ID；绑定/过期用 `prompt-ir scan/bind`）；没有则回退 `prompt-ir render`，引用头按槽位写。缺包只建议回文本侧补，执行侧不临场创作；仅 `prompt_package.enforce=true` 时 scan 未过不建。
 7. 回读节点、坐标、尺寸、绑定与媒体，跑 tv-integrity 核验布局与文本 hash，按 imageListOrder 反查编号。
 8. 需要冲击帧只输出 ImpactFramePlan（锚点处截帧重绘），不预生成。
 
@@ -101,7 +113,7 @@
 
 ## 对应工具与参考
 
-- 工具：`plan-validator`（validate）、`tv-integrity`（plan-layout/check-layout/verify-text）。
-- 参考：`grouping`、`node-transition`、`joins`、`necessity`、`contact-poses`、`impact-handoff`、`canvas-creation`、`canvas-grouping`、`canvas`、`capability`、`mcp-pitfalls`、`node-freeze`、`write-recovery`、`text-integrity`。
-- 配置节：`canvas_policy`、`runtime`、`approvals`。
-- Schema：`runtime/`、`planning/`。
+- 工具：`plan-validator`（validate、**check-models**）、`tv-integrity`（plan-layout/check-layout/verify-text）。
+- 参考：`grouping`、`node-transition`、`joins`、`necessity`、`contact-poses`、`impact-handoff`、`canvas-creation`、`canvas-grouping`、`canvas`、`capability`（含 §7 模型门）、`mcp-pitfalls`、`node-freeze`、`write-recovery`、`text-integrity`、`../prompt/references/package-workflow.md`（本地提示词包）。
+- 配置节：`canvas_policy`、`runtime.model_preferences`、`prompt_package`、`approvals`。
+- Schema：`runtime/`（含 `model-preferences`、`generation-authorization`、`capability-profile`）、`planning/`。

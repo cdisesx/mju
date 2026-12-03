@@ -236,7 +236,7 @@ def draw_architecture() -> str:
     cols = [
         ("skills/<skill>/SKILL.md", "执行卡", "这一刻做什么、禁区、预检、步骤与交接；答不上三问不动手", "ops", 40),
         ("skills/<skill>/references/", "细则", "某类问题的完整规则；只有卡指向时才读，改规则只改这一处", "story", 385),
-        ("schemas/", "契约", "53 份 JSON Schema：输入输出数据结构，工具与人工都按它校验", "ledger", 730),
+        ("schemas/", "契约", "54 份 JSON Schema：输入输出数据结构，工具与人工都按它校验", "ledger", 730),
         ("tools/", "校验器", "7 个确定性工具：结构/契约检查，不代替创作判断，不补默认值", "canvas", 1075),
     ]
     cw, ch = 335, 300
@@ -261,9 +261,9 @@ def draw_architecture() -> str:
 # ---------------------------------------------------------------- 图 2：端到端总工作流
 
 def draw_overview() -> str:
-    g = Diagram(1600, 1080)
+    g = Diagram(1600, 1140)
     g.title("端到端生产工作流：四个阶段，每步唯一 owner",
-            "故事线 / 视觉线 / 执行线并行汇合；ops 负责路由与交付，ledger 贯穿编号与对账，跨技能只在交付处发生")
+            "故事线 / 视觉线 / 执行线并行汇合；B+ 为建议的提示词落盘步骤（非硬门）；ops 路由交付，ledger 贯穿编号")
 
     # 阶段 A
     g.band(40, 110, 1520, 175, "阶段 A · 项目与来源准备", "ops")
@@ -281,27 +281,34 @@ def draw_overview() -> str:
     g.box(1050, 365, 310, 115, "人工确认门", "语义质量、canon 一致、冻结范围", "gate")
     g.arrow([(800, 500), (800, 530)], color=INK, width=3.5)
 
+    # 建议步骤 B+（软门，非强制）
+    g.box(40, 510, 1520, 96,
+          "建议步骤 B+ · 文本侧批量落本地提示词文件（非硬门，可跳过）",
+          "分镜/计划冻结 → 强模型批量写图/视频提示词（语义代号占位）→ prompt-ir init-manifest / scan；真实 ID 与能力就绪后 bind 派生 bound；不落地仍可走 IR render",
+          "prompt", title_size=17, body_size=15)
+    g.arrow([(800, 606), (800, 633)], color=INK, width=3.5, dashed=True)
+
     # 阶段 C
-    g.band(40, 535, 1520, 185, "阶段 C · 资产注册与制作", "asset")
-    g.box(60, 580, 280, 120, "board：提资产需求", "AssetRequirement，区分编号/出图", "board")
-    g.box(360, 580, 290, 120, "ledger：ensure 判重", "复用/新号/升版/延迟/人工审", "ledger")
-    g.box(670, 580, 360, 120, "asset：分类出图", "R/C/X 人物、M/L/S 场景、P/F 道具、U 特效", "asset")
-    g.box(1050, 580, 310, 120, "ledger：回填入库", "commit-production + 账实 reconcile", "ledger")
-    g.arrow([(800, 720), (800, 750)], color=INK, width=3.5)
+    g.band(40, 633, 1520, 170, "阶段 C · 资产注册与制作", "asset")
+    g.box(60, 675, 280, 112, "board：提资产需求", "AssetRequirement，区分编号/出图", "board")
+    g.box(360, 675, 290, 112, "ledger：ensure 判重", "复用/新号/升版/延迟/人工审", "ledger")
+    g.box(670, 675, 360, 112, "asset：分类出图", "R/C/X 人物、M/L/S 场景、P/F 道具、U 特效", "asset")
+    g.box(1050, 675, 310, 112, "ledger：回填入库", "commit-production + 账实 reconcile", "ledger")
+    g.arrow([(800, 803), (800, 832)], color=INK, width=3.5)
 
     # 阶段 D
-    g.band(40, 755, 1520, 200, "阶段 D · 节点、提示词与画布执行", "canvas")
+    g.band(40, 832, 1520, 190, "阶段 D · 节点、提示词与画布执行", "canvas")
     d5 = [
         ("canvas：归组判 KF", "节点组成、断点 N-A/B/C/D", "canvas", 60),
-        ("prompt：IR 渲染", "validate→render→snapshot", "prompt", 348),
+        ("prompt：包或 IR", "有包 scan/bind 取 bound；否则 validate→render", "prompt", 348),
         ("canvas：建画布节点", "授权后 create，先建≤5回读", "canvas", 636),
         ("授权 run + 回读", "tv-integrity 核对布局文本", "canvas", 924),
         ("ops：集成交付", "媒体证据、残余风险", "ops", 1212),
     ]
     for t, b, k, x in d5:
-        g.box(x, 800, 270, 120, t, b, k)
+        g.box(x, 874, 270, 120, t, b, k)
 
-    g.box(40, 980, 1520, 70, "贯穿全程的人工确认",
+    g.box(40, 1040, 1520, 66, "贯穿全程的人工确认",
           "低置信分类与改号合并废号、每批外部写入、每批计费生成、真实图片/视频内容验收——文本通过不等于成片通过",
           "gate", title_size=18, body_size=16)
     return str(g.save("flow-overview.png"))
@@ -658,9 +665,222 @@ def draw_ledger_flow() -> str:
     return str(g.save("flow-ledger.png"))
 
 
+# ---------------------------------------------------------------- 图 12：模型选择与配置读取链路
+
+def draw_model_selection() -> str:
+    g = Diagram(1500, 1130)
+    g.title("模型选择与配置读取链路",
+            "显式 ＞ 批次授权 ＞ 项目默认 ＞ 实时能力契约；model_preferences 是项目策略，不是平台能力")
+
+    cx = 600
+    g.box(370, 104, 460, 66, "建节点 / 批次 generate",
+          "确定用途 kf / asset / video 与节点清单", "neutral", title_size=19, body_size=15)
+    g.arrow([(cx, 170), (cx, 196)], color=INK)
+
+    g.box(370, 196, 460, 92, "按优先级解析模型",
+          "显式 model ＞ 批次授权 model ＞ defaults[用途]\nkf/asset → image 兜底 → default",
+          "canvas", title_size=19, body_size=15)
+    g.arrow([(cx, 288), (cx, 322)], color=INK)
+
+    g.diamond(cx, 380, 300, 116, "解析到模型？", "decision", 18)
+    g.box(40, 330, 292, 100, "否：看 enforce",
+          "true → model_unresolved 阻塞\nfalse → 告警，按 get_model 显式选模",
+          "gate", title_size=18, body_size=15)
+    g.arrow([(450, 380), (332, 380)], key="decision", dashed=True, label="否")
+    g.arrow([(cx, 438), (cx, 470)], key="decision", label="是")
+
+    g.diamond(cx, 528, 330, 116, "白名单校验通过？", "decision", 18)
+    g.box(40, 480, 292, 96, "model_not_allowed",
+          "allowed 非空且未命中：停手\n改 allowed/defaults 或换模型",
+          "gate", title_size=18, body_size=15)
+    g.arrow([(435, 528), (332, 528)], key="decision", dashed=True, label="否")
+    g.arrow([(cx, 586), (cx, 616)], key="decision", label="是/名单为空")
+
+    g.box(370, 616, 460, 96, "读 CapabilityProfile（get_model）",
+          "参数名、supported_modes、时长域、参考上限\n记录 contract_hash / fetched_at",
+          "prompt", title_size=19, body_size=15)
+    g.arrow([(cx, 712), (cx, 742)], color=INK)
+
+    g.box(370, 742, 460, 88, "批次授权核对",
+          "approved_node_ids 全覆盖；节点显式模型 = 授权 model（一批一模型）",
+          "ops", title_size=19, body_size=15)
+    g.arrow([(cx, 830), (cx, 863)], color=INK)
+
+    g.diamond(cx, 918, 300, 110, "全部通过？", "decision", 18)
+    g.box(40, 872, 292, 92, "停在当前层",
+          "改配置 / 重读契约 / 补授权\n不盲目换词重试",
+          "gate", title_size=18, body_size=15)
+    g.arrow([(450, 918), (332, 918)], key="decision", dashed=True, label="否")
+    g.arrow([(cx, 973), (cx, 1004)], key="decision", label="是")
+
+    g.box(370, 1004, 460, 80, "create/update 节点 → 授权后 generate",
+          "先建 ≤5 个回读坐标；产出后 tv-integrity + text_diff 验收",
+          "ledger", title_size=18, body_size=15)
+
+    # 右侧说明栏
+    g.box(890, 196, 570, 150, "配置从哪来",
+          "project.yaml → runtime.model_preferences：\nenforce、allowed、defaults(kf/asset/image/video/default)、parameters\n--project-config 自动提取 runtime 段，也可 --preferences 传 JSON",
+          "neutral", title_size=19, body_size=15)
+    g.box(890, 372, 570, 172, "三条原则",
+          "① 偏好 ≠ 平台能力，参数以实时 CapabilityProfile 为准\n"
+          "② 出厂 defaults 全为 null，不偷藏具体模型\n"
+          "③ 批次授权 model 是生成时权威；节点显式值必须与它一致",
+          "decision", title_size=19, body_size=15)
+    g.box(890, 568, 570, 196, "确定性工具：plan-validator check-models",
+          "--usage 做单点默认解析；\n--nodes + --authorization + --capability 做批次门\n"
+          "子码：model_not_allowed、model_unresolved\n"
+          "node_not_approved、authorization_model_mismatch\n"
+          "duration_out_of_domain、too_many_references",
+          "canvas", title_size=19, body_size=15)
+    g.box(890, 776, 570, 140, "YAML / JSON 与零依赖",
+          "工具核心零第三方依赖：直接读 .yaml 需可选 PyYAML；\n"
+          "否则由 agent 把 runtime.model_preferences 物化为 JSON 传入。\n"
+          "无配置不影响离线设计、校验与只建不 run。",
+          "ledger", title_size=19, body_size=15)
+    return str(g.save("flow-model-selection.png"))
+
+
+# ---------------------------------------------------------------- 图 13：LibTV MCP 真实调度链路
+
+def draw_libtv_mcp() -> str:
+    g = Diagram(1500, 900)
+    g.title("LibTV 真实调度链路：离线技能层 → Agent → 官方 MCP → 平台",
+            "本包只规定怎么用并提供离线校验器；真实写入与计费生成必须经 LibTV MCP 连接器与三层授权")
+
+    cols = [
+        (40, 300, "① 离线工作层（本技能包）", "neutral",
+         "skills 规则与动作索引\nschemas 数据契约\n7 个确定性工具\n产物：Plan / PromptIR / 授权 JSON\n测试用 fake_node_store，不联网"),
+        (385, 305, "② Agent 编排层", "ops",
+         "读 project.yaml 与授权三层\nprompt-ir 渲染、check-models 模型门\n按动作索引选择 MCP 方法\n幂等键、run-context、失败分诊"),
+        (730, 330, "③ LibTV 官方 MCP 连接器", "canvas",
+         "server 名 libtv，前缀 mcp__libtv__*\ndoctor / get_model / search_models\ncreate_project / update_project\ncreate_node / update_node\napply_asset_to_canvas / read_node\nrun·generate 以官方工具定义为准"),
+        (1105, 355, "④ LibTV 平台", "ledger",
+         "项目空间（唯一 spaceId）\n集画布 / 资产面板\n节点、参考图与生成任务\n图片 / 视频 / 声音产物\n回读坐标、引用绑定与文本"),
+    ]
+    for x, w, title, key, body in cols:
+        g.box(x, 118, w, 350, title, body, key, title_size=19, body_size=15)
+    for x1, x2 in [(340, 385), (690, 730), (1060, 1105)]:
+        g.arrow([(x1, 293), (x2, 293)], color=INK, width=3.2)
+
+    g.box(40, 492, 1420, 92, "标准真实时序（外部写入 + 生成授权齐备）",
+          "取 spaceId → 建画布并 update_project 搬进空间 → apply_asset_to_canvas 挂母版 → get_model 读契约并过 check-models →\n"
+          "create_node（x/y、model、prompt 放顶层，先建 ≤5 个）→ 回读坐标/绑定 → tv-integrity + text_diff → 批次授权后 generate → 回读媒体验收",
+          "prompt", title_size=18, body_size=15)
+
+    g.box(40, 608, 690, 158, "结果未知与故障恢复",
+          "按幂等键定向查询，不换键重放、不盲目重跑；坐标只在创建时能传；同画布并发 ≤2；\n"
+          "MODEL_CATALOG 405 是平台模型目录通道故障，只能等待；\n"
+          "平台可能静默改写提示词，以回读 text_diff 为验收，建改视频节点显式 autoCompliance=0。",
+          "canvas", title_size=18, body_size=15)
+    g.box(770, 608, 690, 158, "没有 MCP 连接器或授权时",
+          "技能包不内置连接器、账号或令牌；只读与离线校验照常；\n"
+          "外部写入未授权：只产出 CanvasPlan / NodeContract 设计稿；\n"
+          "生成未授权：只建节点不 run；fake_node_store 仅用于测试，不代表真实落盘。",
+          "gate", title_size=18, body_size=15)
+
+    g.box(40, 790, 1420, 66, "授权三层",
+          "只读默认允许  →  外部写入按批次写授权  →  计费生成逐批授权（节点 / 模型 / 参数 / 任务数 / 预算）；详见 flow-authorization.png",
+          "decision", title_size=18, body_size=15)
+    return str(g.save("flow-libtv-mcp.png"))
+
+
+# ---------------------------------------------------------------- 图 14：本地提示词文件包流程
+
+def draw_prompt_package() -> str:
+    g = Diagram(1500, 1052)
+    g.title("本地提示词文件包：文本侧创作 → 代号绑定 → 执行侧建节点",
+            "建议流程、默认不阻断（recommended=true / enforce=false）；强模型写稿，快模型执行，缺包回退 IR render")
+    cx = 570
+
+    # 主列
+    g.box(300, 104, 540, 62, "分镜 / 节点计划冻结",
+          "记录 board、plan、style、capability 源 hash", "board", 18, 14)
+    g.arrow([(cx, 166), (cx, 188)], color=INK)
+
+    g.box(300, 188, 540, 88, "建议 · 文本侧（强模型）批量创作",
+          "出图 KF/SC/P/U 与视频 VP 提示词；语义代号占位，可单独执行、提前人工评审",
+          "prompt", 18, 14)
+    g.arrow([(cx, 276), (cx, 298)], color=INK)
+
+    g.box(300, 298, 540, 78, "init-manifest 建 / 合并清单",
+          "写 Markdown/TXT：typed 分类目录，或 bundle 按 ## N01 分节",
+          "prompt", 18, 14)
+    g.arrow([(cx, 376), (cx, 398)], color=INK)
+
+    g.box(300, 398, 540, 84, "scan（别名 check-package）就绪检查",
+          "missing / drafted / stale / modified / unresolved / Mixed\n默认 package_status=warn、退出 0",
+          "ops", 18, 14)
+    g.arrow([(cx, 482), (cx, 501)], color=INK)
+
+    g.diamond(cx, 556, 330, 112, "--strict 或 enforce=true 且未就绪？", "decision", 17)
+
+    # 强制未过：左侧阻断 + 回环补稿
+    g.box(36, 498, 252, 120, "阻断并回文本侧",
+          "错误码\nprompt_package_incomplete\n补 missing/stale/未解析代号\n执行侧不临场代写",
+          "gate", 17, 13)
+    g.arrow([(405, 556), (288, 556)], key="gate", dashed=True, label="是·强制")
+    g.arrow([(162, 498), (162, 232), (300, 232)], key="prompt", dashed=True,
+            label="补 / 改稿", label_xy=(162, 372))
+
+    # 默认放行
+    g.arrow([(cx, 612), (cx, 636)], key="decision", label="否 / 默认仅告警")
+
+    g.box(300, 636, 540, 80, "资产声纹就绪 + bind 绑定",
+          "代号→真实 ID 映射；派生 bound/ 执行版，不覆盖创作源", "ledger", 18, 14)
+    g.arrow([(cx, 716), (cx, 740)], color=INK)
+
+    g.box(300, 740, 540, 84, "执行侧建节点：读包或回退",
+          "有 ready/bound 条目取 bound_path 正文；无包回退 prompt-ir render；执行模型不临场创作",
+          "canvas", 18, 14)
+    g.arrow([(cx, 824), (cx, 848)], color=INK)
+
+    g.box(300, 848, 540, 78, "模型门 + 授权 + 回读验收",
+          "check-models、写/生成授权；写入后 text_diff 逐字一致、Mixed 占位为 0",
+          "canvas", 18, 14)
+
+    # 右侧说明栏
+    rx, rw = 880, 584
+    g.box(rx, 104, rw, 150, "两级产物与状态机",
+          "创作版 drafted：语义代号 {{Node KF..}}/{{Node 角色C}}/{{Node Voice..}}\n"
+          "绑定版：bind 派生 bound/，状态 bound→ready\n"
+          "上游变更 stale、手改文件 modified；{{Mixed n}} 即缺陷",
+          "neutral", 18, 14)
+    g.box(rx, 270, rw, 118, "软 / 硬策略",
+          "默认 recommended=true、enforce=false：有缺口只 warn、退出 0\n"
+          "仅 scan --strict 或 prompt_package.enforce=true 时阻断\n"
+          "缺包不影响既有 IR render 路径",
+          "decision", 18, 14)
+    g.box(rx, 404, rw, 176, "命令速查（tools/prompt-ir）",
+          "init-manifest --package-dir DIR --plan P [--split-headings]\n"
+          "scan（=check-package）[--strict] [--sync] [--project-config]\n"
+          "bind --bindings ids.json [--set K=V] [--node N01]\n"
+          "export --manifest m.json --node N01 --out vp.txt\n"
+          "render / snapshot / diff 仍读写 RenderResult JSON",
+          "prompt", 18, 14)
+    g.box(rx, 596, rw, 150, "不替代既有质量门",
+          "图片画风仍逐字复用 prompt-ir card\n"
+          "IR 路线仍过 validate --strict\n"
+          "批次生成仍过 plan-validator check-models\n"
+          "写入后仍做 text_diff；scan 只管文件/绑定/时效",
+          "canvas", 18, 14)
+    g.box(rx, 762, rw, 164, "配置与零依赖",
+          "project.yaml → prompt_package：\n"
+          "recommended / enforce / layout(typed|bundle|free)\n"
+          "file_template / track_sources[board,plan,style,capability]\n"
+          "无 PyYAML 时用 --project-config 传 JSON；manifest 始终是 JSON",
+          "ledger", 18, 14)
+
+    g.box(36, 952, 1428, 72, "分工与边界",
+          "强模型在文本侧批量创作（可单独执行）；快模型在执行侧绑定、建节点与回读。"
+          "文件包是建议交接层而非默认硬门；真实写入与计费仍需 LibTV MCP 与三层授权。",
+          "gate", 17, 14)
+    return str(g.save("flow-prompt-package.png"))
+
+
 MAIN = [draw_architecture, draw_overview, draw_routing, draw_focus_loop,
         draw_asset_flow, draw_prompt_flow, draw_canvas_flow,
-        draw_authorization, draw_recovery, draw_board_flow, draw_ledger_flow]
+        draw_authorization, draw_recovery, draw_board_flow, draw_ledger_flow,
+        draw_model_selection, draw_libtv_mcp, draw_prompt_package]
 
 
 if __name__ == "__main__":

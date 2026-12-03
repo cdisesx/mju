@@ -2,7 +2,7 @@
 
 一套可跨项目复用的 **AI 漫剧生产工作流**：把长文本变成有来源的设定、有结算点的故事单元、可开拍的分镜、可复现的提示词，以及落在画布上的资产与节点。
 
-> **7 个技能 · 130 项职责 · 53 份 Schema · 7 个确定性工具 · 88 项验收测试**
+> **7 个技能 · 130 项职责 · 55 份 Schema · 7 个确定性工具 · 94 项测试全部通过**
 > 零第三方依赖，仅需 Python 3.11+，可整包搬走、离线跑通。
 
 ---
@@ -31,6 +31,7 @@
 - 建立整体画风，分别制作 R/C 人物、M/L/S 场景、P/F 道具、U 特效资产。
 - 统一管理素材语义、编号、版本、生产状态与账实对账。
 - 生成可校验的 Prompt IR、提示词文本、快照与差异报告。
+- 分镜后可把图/视频提示词批量落成本地文件包：语义代号占位、建节点前再绑定真实 ID、上游变更自动判过期（**建议流程，非强制**）。
 - 授权后对接 LibTV 画布，检查布局、引用绑定、文本一致性与写入恢复。
 
 **不会默认做：**
@@ -100,6 +101,8 @@ copy project.example.yaml project.yaml
 
 逐字段填写 `project_id`、`profile_version`、`paths` 与各阶段配置；暂时不用的阶段保持 `null`，不要编造数值。字段含义均写在模板注释中，详见 [配置手册](docs/配置手册.md)。
 
+图片/视频默认模型在 `runtime.model_preferences` 配置（按 `kf`/`asset`/`video` 等用途给默认值与 `allowed` 白名单）；**留空也能跑**——由 agent 按平台实时能力契约选模，批次生成前用 `plan-validator check-models` 校验。
+
 ### 4. 先验收技能本身
 
 ```powershell
@@ -107,7 +110,7 @@ python tests/run_tests.py
 python tools/protocol-validator/main.py validate-skills --root . --out reports/protocol-validation.json
 ```
 
-预期：88 项测试通过、7 个技能协议通过，且不访问真实画布。
+预期：94 项测试通过、7 个技能协议通过，且不访问真实画布。
 
 ### 5. 让 agent 从唯一入口开始
 
@@ -157,18 +160,20 @@ python tools/protocol-validator/main.py validate-skills --root . --out reports/p
 | [模块 · story 叙事与状态](docs/模块-story-叙事与状态.md) | 原文、canon、单元、Focus Loop |
 | [模块 · board 分镜与动作](docs/模块-board-分镜与动作.md) | 站位轴线、镜头正文、指标、打斗分级 |
 | [模块 · asset 视觉资产](docs/模块-asset-视觉资产.md) | 画风与八类资产的落位、母版与出图 |
-| [模块 · prompt 视频提示词](docs/模块-prompt-视频提示词.md) | 引用槽位、声纹、确定性渲染 |
+| [模块 · prompt 视频提示词](docs/模块-prompt-视频提示词.md) | 引用槽位、声纹、确定性渲染、本地提示词包 |
+| [本地提示词文件包工作流](docs/本地提示词文件包工作流.md) | 分镜后批量落盘、manifest、代号绑定与过期判定（建议非强制） |
 | [模块 · canvas 画布与生成](docs/模块-canvas-画布与生成.md) | 归组、节点、KF、写入恢复 |
 | [模块 · ledger 编号与台账](docs/模块-ledger-编号与台账.md) | 判重、编号、生命周期、对账 |
-| [工具使用手册](docs/工具使用手册.md) | 7 个工具的完整命令与参数 |
-| [配置手册](docs/配置手册.md) | project.yaml 逐节说明 |
+| [工具使用手册](docs/工具使用手册.md) | 7 个工具的完整命令与参数（含 check-models 模型门） |
+| [配置手册](docs/配置手册.md) | project.yaml 逐节说明（含默认模型与白名单） |
+| [LibTV MCP 真实调度指南](docs/LibTV-MCP真实调度指南.md) | 接入官方 MCP、真实建节点/生成的调用序列、授权与恢复 |
 
 ---
 
 ## 八、开发与发布
 
 ```powershell
-python tests/run_tests.py                                         # 88 项回归
+python tests/run_tests.py                                         # 94 项回归
 python tools/protocol-validator/main.py validate-skills --root .  # 7 卡 / 130 职责
 python tools/protocol-validator/main.py validate-contracts --root .
 
@@ -187,7 +192,7 @@ python publish.py --test             # 一键发布 + 在目标目录跑回归
 - **P1（只给契约）**：动作变体、人物派生增强、冲击帧后期、真实成片内容验收。
 - **P2（只给结构）**：平面调度图仅提供 `SceneContract`，不含 renderer。
 - **不做**：不自动改号、不合并资产、不改写历史引用；不默认调用计费生成；不承诺成片效果。
-- **运行层依赖**：真实读写画布需 **LibTV 作为 MCP 连接器连接并授权**（server 名 `libtv`，工具前缀 `mcp__libtv__*`）。技能 ≠ 连接器：本包只规定"怎么用"，没有授权时 canvas 侧只能出设计稿、不能落盘。
+- **运行层依赖**：真实读写画布与计费生成需 **LibTV 官方 MCP 连接器连接并授权**（server 名 `libtv`，工具前缀 `mcp__libtv__*`）。技能 ≠ 连接器：本包只规定"怎么用"并提供离线校验器，不内置连接器、账号或令牌；没有 MCP/授权时 canvas 侧只能出设计稿、不能落盘。接入步骤、标准调用序列与故障恢复见 [LibTV MCP 真实调度指南](docs/LibTV-MCP真实调度指南.md)。
 
 ---
 

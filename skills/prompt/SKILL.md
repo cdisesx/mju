@@ -26,7 +26,7 @@ description: Prompt IR、引用头槽位、台词语音与确定性渲染。用�
 
 ## 输入/输出
 - 输入：NodeContract、StyleProfile、ReferenceSemantics、DialogueCue／SoundCue、CapabilityProfile、资产节点引用。
-- 输出：PromptIR、RenderResult、PromptSnapshot、PromptDiff、验收交接。
+- 输出：PromptIR、RenderResult、PromptSnapshot、PromptDiff、验收交接；可选**本地提示词文件包**（Markdown/TXT + `manifest.json`，建议非强制）。
 
 ## 默认与禁区
 - **视频节点一律「全能参考」**（`intent:"reference"` → `mixed2video`）；`image2video` 只吃一张首帧，属退化写法，只在「单角色＋无道具＋首帧锁死全部」时用。
@@ -67,6 +67,7 @@ description: Prompt IR、引用头槽位、台词语音与确定性渲染。用�
 4. 按 StyleProfile 框架确定性 `render`；绑定留到执行期。
 5. 保存 `rendered_text_hash` 与快照；引用一致性靠编号反查，不靠边序比对。
 6. 修改后生成最小 diff；未变化不重渲染。
+7. **（建议、非硬门）文本侧成稿后落本地提示词文件包**：分镜/计划冻结后可批量写 Markdown（语义代号占位），用 `init-manifest / scan / bind / export` 管理与绑定；执行侧有包读 bound 正文、无包回退 render。细则见 `references/package-workflow.md`。
 
 ## 校验/交接
 - 提示词文本与编号反查可复核（每个 `{{Image n}}` 反查回设计资产）；台词一句不因切镜断开或重读。
@@ -78,5 +79,6 @@ description: Prompt IR、引用头槽位、台词语音与确定性渲染。用�
 - **`给一集排节点、判两个节点怎么接、或要选槽位时`** 读取 `../canvas/references/node-transition.md`（衔接靠 KF 不靠截帧；四种断点；`first_frame.source` 只许 `kf`／`scene_asset`）。
 - `构建或校验 IR 时` 读取 `references/prompt-ir.md`（13 必填、refs 五要素、blocks 三条硬约束）。
 - `生成文本、比较版本或算 diff 时` 读取 `references/rendering.md`（三段输出、两个 hash、快照冻结时机）。
+- `分镜后把提示词批量落成本地文件、或执行侧查包/绑真实 ID 时` 读取 `references/package-workflow.md`（软流程、manifest、代号绑定、过期判定、与 IR/text_diff 边界）。
 - `给角色定声音、或发现同一角色声音不一致时` 读取 `references/voice-consistency.md`（§0 格式硬约束：只认 mp3/wav、默认 4.5s wav、上传五步；声纹不跨模型）。
 - `需要真实成片内容验收时` 读取 `references/acceptance-handoff.md`（四层验收、六项交接、六种伪验收）。

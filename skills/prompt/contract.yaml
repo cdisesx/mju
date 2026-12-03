@@ -7,10 +7,11 @@
     "NodeContract、StyleProfile、ReferenceSemantics、DialogueCue/SoundCue、CapabilityProfile、资产节点引用"
   ],
   "outputs": [
-    "PromptIR、RenderResult、PromptSnapshot、PromptDiff、验收交接"
+    "PromptIR、RenderResult、PromptSnapshot、PromptDiff、PromptPackageManifest（可选）、BoundPromptText（可选）、验收交接"
   ],
   "config_sections": [
     "prompt_profile",
+    "prompt_package",
     "audio_policy",
     "content_policy",
     "runtime"
@@ -18,7 +19,9 @@
   "write_scope": [
     "prompt-ir",
     "render-result",
-    "prompt-snapshot"
+    "prompt-snapshot",
+    "prompt-package-manifest",
+    "bound-prompt-text"
   ],
   "tools": [
     "prompt-ir"

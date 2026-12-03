@@ -645,7 +645,7 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_S05_schema_inventory_and_no_hidden_project_defaults(self):
         schemas = list((ROOT / "schemas").rglob("*.schema.json"))
-        self.assertEqual(len(schemas), 53)
+        self.assertEqual(len(schemas), 55)
         for path in schemas: load(path)
         config = (ROOT / "project.example.yaml").read_text(encoding="utf-8")
         self.assertIn("shot_max_ms: null", config)
@@ -756,6 +756,216 @@ class AcceptanceTests(unittest.TestCase):
             responsibilities = load(ROOT / "skills" / skill / "contract.yaml")["responsibilities"]
             self.assertEqual(next(r for r in responsibilities if r["id"] == rid)["delivery"], "contract_only")
         self.assertTrue((ROOT / "skills" / "canvas" / "references" / "text-integrity.md").exists())
+
+    def test_T32_model_default_resolution_allowlist_and_enforce(self):
+        prefs = FIX / "runtime" / "model-preferences.json"
+        result = self.tool("plan-validator", "check-models", "--preferences", prefs, "--usage", "video")
+        self.assertEqual(result["resolved_model"], "model-video")
+        self.assertEqual(result["source"], "default:video")
+        explicit = self.tool("plan-validator", "check-models", "--preferences", prefs,
+                             "--usage", "video", "--model", "model-a")
+        self.assertEqual(explicit["resolved_model"], "model-a")
+        blocked = self.tool("plan-validator", "check-models", "--preferences", prefs,
+                            "--model", "model-x", expect=1)
+        self.assertEqual(blocked["error"]["code"], "model_gate_failed")
+        self.assertIn("model_not_allowed", blocked["error"]["message"])
+        # 非 enforce：未知用途解析不出只告警，不失败。
+        warned = self.tool("plan-validator", "check-models", "--preferences", prefs, "--usage", "custom")
+        self.assertEqual(warned["model_status"], "warn")
+        # enforce：解析不出模型直接失败。
+        enforced = self.tmp / "enforced-prefs.json"
+        save(enforced, {"enforce": True, "allowed": [], "defaults": {}})
+        failed = self.tool("plan-validator", "check-models", "--preferences", enforced,
+                           "--usage", "kf", expect=1)
+        self.assertEqual(failed["error"]["code"], "model_gate_failed")
+        self.assertIn("model_unresolved", failed["error"]["message"])
+        # 完整 project 配置：自动提取 runtime.model_preferences。
+        project = self.tmp / "project.json"
+        save(project, {"runtime": {"model_preferences": load(prefs)}})
+        wrapped = self.tool("plan-validator", "check-models", "--project-config", project,
+                            "--usage", "kf")
+        self.assertEqual(wrapped["resolved_model"], "model-a")
+
+    def test_T33_authorization_coverage_and_model_consistency(self):
+        prefs = FIX / "runtime" / "model-preferences.json"
+        cap = FIX / "runtime" / "capability-a.json"
+        nodes = {"node_specs": [
+            {"node_id": "N1", "node_type": "video", "parameters": {"duration_ms": 1000}},
+            {"node_id": "N2", "node_type": "video", "parameters": {"duration_ms": 2000}},
+        ]}
+        npath = self.tmp / "nodes.json"
+        save(npath, nodes)
+
+        def authorization(ids=("N1", "N2"), model="model-a", params=None):
+            return {"batch_id": "B1", "model": model, "approved_node_ids": list(ids),
+                    "parameters": params or {"duration_ms": 2000}, "max_tasks": 2,
+                    "budget": "test", "approved_by": "t", "approved_at": "t"}
+
+        apath = self.tmp / "auth.json"
+        save(apath, authorization())
+        ok = self.tool("plan-validator", "check-models", "--preferences", prefs,
+                       "--nodes", npath, "--authorization", apath, "--capability", cap)
+        self.assertEqual(ok["model_status"], "pass")
+        self.assertEqual({m["model"] for m in ok["models"]}, {"model-a"})
+        self.assertTrue(all(m["source"] == "authorization" for m in ok["models"]))
+
+        save(apath, authorization(ids=("N1",)))
+        denied = self.tool("plan-validator", "check-models", "--preferences", prefs,
+                           "--nodes", npath, "--authorization", apath, "--capability", cap, expect=1)
+        self.assertIn("node_not_approved", denied["error"]["message"])
+
+        mismatched_nodes = copy.deepcopy(nodes)
+        mismatched_nodes["node_specs"][0]["model"] = "model-b"
+        save(npath, mismatched_nodes)
+        save(apath, authorization())
+        mismatch = self.tool("plan-validator", "check-models", "--preferences", prefs,
+                             "--nodes", npath, "--authorization", apath, "--capability", cap, expect=1)
+        self.assertIn("authorization_model_mismatch", mismatch["error"]["message"])
+
+    def test_T34_capability_duration_reference_and_mode_gate(self):
+        prefs = FIX / "runtime" / "model-preferences.json"
+        cap = FIX / "runtime" / "capability-a.json"
+        apath = self.tmp / "auth.json"
+
+        def run_auth(params, *extra, expect=1):
+            save(apath, {"batch_id": "B1", "model": "model-a", "approved_node_ids": [],
+                         "parameters": params, "max_tasks": 1, "budget": "x",
+                         "approved_by": "t", "approved_at": "t"})
+            return self.tool("plan-validator", "check-models", "--preferences", prefs,
+                             "--authorization", apath, "--capability", cap, *extra, expect=expect)
+
+        duration = run_auth({"duration_ms": 99999})
+        self.assertIn("duration_out_of_domain", duration["error"]["message"])
+        refs = run_auth({"duration_ms": 1000, "reference_count": 9})
+        self.assertIn("too_many_references", refs["error"]["message"])
+        mode = run_auth({"duration_ms": 1000}, "--semantic-mode", "audio")
+        self.assertIn("unsupported_mode", mode["error"]["message"])
+        valid = run_auth({"duration_ms": 1000, "reference_count": 2}, expect=0)
+        self.assertEqual(valid["model_status"], "pass")
+
+    def test_T35_prompt_package_init_scan_soft_default_and_enforce(self):
+        pkg = self.tmp / "pkg"
+        pkg.mkdir()
+        plan = FIX / "planning" / "plan.json"
+        created = self.tool("prompt-ir", "init-manifest", "--package-dir", pkg,
+                            "--ep", "E58", "--plan", plan)
+        self.assertEqual(created["items"], 3)
+        self.assertEqual(created["counts"].get("missing"), 3)
+
+        (pkg / "video").mkdir()
+        (pkg / "video" / "VP-E58-N01.md").write_text(
+            "首帧：{{Node KF58-01}}\n人物：甲={{Node 角色甲C}}\n\n正文\n", encoding="utf-8")
+        merged = self.tool("prompt-ir", "init-manifest", "--package-dir", pkg,
+                           "--ep", "E58", "--plan", plan)
+        self.assertEqual(merged["counts"].get("drafted"), 1)
+        manifest = load(pkg / "manifest.json")
+        n1 = next(x for x in manifest["items"] if x["node_ref"] == "N001")
+        self.assertEqual(n1["path"], "video/VP-E58-N01.md")
+        self.assertIn("KF58-01", n1["placeholders"])
+
+        # 默认软策略：missing+drafted 也只 warn，退出码 0。
+        warned = self.tool("prompt-ir", "scan", "--package-dir", pkg, "--plan", plan)
+        self.assertEqual(warned["package_status"], "warn")
+        self.assertFalse(warned["enforce"])
+        self.assertGreaterEqual(warned["incomplete"], 1)
+
+        # --strict 与 project.prompt_package.enforce 才硬阻断。
+        strict = self.tool("prompt-ir", "scan", "--package-dir", pkg, "--strict", expect=1)
+        self.assertEqual(strict["error"]["code"], "prompt_package_incomplete")
+        cfg = self.tmp / "project.json"
+        save(cfg, {"prompt_package": {"enforce": True}})
+        enforced = self.tool("prompt-ir", "scan", "--package-dir", pkg,
+                             "--project-config", cfg, expect=1)
+        self.assertEqual(enforced["error"]["code"], "prompt_package_incomplete")
+
+    def test_T36_prompt_package_bind_export_and_mixed_detection(self):
+        pkg = self.tmp / "pkg"
+        pkg.mkdir()
+        plan = FIX / "planning" / "plan.json"
+        self.tool("prompt-ir", "init-manifest", "--package-dir", pkg, "--ep", "E58", "--plan", plan)
+        (pkg / "video").mkdir()
+        src = pkg / "video" / "VP-E58-N01.md"
+        src.write_text("首帧：{{Node KF58-01}}\n人物：甲={{Node 角色甲C}}\n", encoding="utf-8")
+        self.tool("prompt-ir", "init-manifest", "--package-dir", pkg, "--ep", "E58", "--plan", plan)
+
+        bindings = self.tmp / "bindings.json"
+        save(bindings, {"KF58-01": "i-kf00000001", "角色甲C": "a-c0000000001"})
+        bound = self.tool("prompt-ir", "bind", "--package-dir", pkg,
+                          "--bindings", bindings, "--node", "N001")
+        self.assertEqual(bound["bound"], 1)
+        self.assertEqual(bound["unresolved"], {})
+        bound_text = (pkg / "bound" / "VP-E58-N01.txt").read_text(encoding="utf-8")
+        self.assertIn("{{Node i-kf00000001}}", bound_text)
+        self.assertNotIn("KF58-01", bound_text)
+
+        scanned = self.tool("prompt-ir", "scan", "--package-dir", pkg, "--plan", plan)
+        n1 = next(x for x in scanned["items"] if x["node_ref"] == "N001")
+        self.assertEqual(n1["status"], "ready")
+
+        exported = self.tmp / "export-N001.txt"
+        self.tool("prompt-ir", "export", "--manifest", pkg / "manifest.json",
+                  "--node", "N001", "--out", exported)
+        self.assertIn("i-kf00000001", exported.read_text(encoding="utf-8"))
+
+        render_json = self.tmp / "render.json"
+        save(render_json, {"text": "[STYLE x]\n正文"})
+        from_render = self.tmp / "from-render.txt"
+        self.tool("prompt-ir", "export", "--input", render_json, "--out", from_render)
+        self.assertEqual(from_render.read_text(encoding="utf-8").strip(), "[STYLE x]\n正文")
+
+        # 带 JSON meta 头的创作文件导出时剥除注释。
+        meta_md = self.tmp / "with-meta.md"
+        meta_md.write_text(
+            '<!-- prompt-meta\n{"schema": "prompt-item/v1"}\n-->\n正文不含元数据\n', encoding="utf-8")
+        stripped = self.tmp / "stripped.txt"
+        self.tool("prompt-ir", "export", "--input", meta_md, "--out", stripped)
+        self.assertNotIn("prompt-meta", stripped.read_text(encoding="utf-8"))
+
+        # 出现 {{Mixed n}}：非 strict 仍派生但标记；strict 直接报错且不写。
+        src.write_text("首帧：{{Node KF58-01}}\n{{Mixed 6}}\n", encoding="utf-8")
+        mixed = self.tool("prompt-ir", "bind", "--package-dir", pkg, "--node", "N001")
+        self.assertIn("E58-N01", mixed["mixed"])
+        strict_mixed = self.tool("prompt-ir", "bind", "--package-dir", pkg,
+                                 "--node", "N001", "--strict", expect=1)
+        self.assertEqual(strict_mixed["error"]["code"], "prompt_unbound")
+
+    def test_T37_prompt_package_stale_source_and_bundle_sections(self):
+        pkg = self.tmp / "pkg"
+        pkg.mkdir()
+        plan = load(FIX / "planning" / "plan.json")
+        plan_path = self.tmp / "plan.json"
+        save(plan_path, plan)
+        self.tool("prompt-ir", "init-manifest", "--package-dir", pkg,
+                  "--ep", "E58", "--plan", plan_path)
+        (pkg / "video").mkdir()
+        (pkg / "video" / "VP-E58-N01.md").write_text("首帧：{{Node KF58-01}}\n", encoding="utf-8")
+        self.tool("prompt-ir", "init-manifest", "--package-dir", pkg,
+                  "--ep", "E58", "--plan", plan_path)
+
+        changed = copy.deepcopy(plan)
+        changed["nodes"][0]["duration_ms"] = 9999
+        changed_path = self.tmp / "plan-changed.json"
+        save(changed_path, changed)
+        stale = self.tool("prompt-ir", "scan", "--package-dir", pkg, "--plan", changed_path)
+        n1 = next(x for x in stale["items"] if x["node_ref"] == "N001")
+        self.assertEqual(n1["status"], "stale")
+        self.assertIn("plan", n1["stale_sources"])
+
+        bundle_dir = self.tmp / "bundle"
+        bundle_dir.mkdir()
+        (bundle_dir / "05_video.md").write_text(
+            "# 视频提示词\n\n## N01 开场\n首帧 {{Node KF70-01}}\n\n## N02 对峙\n首帧 {{Node KF70-02}}\n",
+            encoding="utf-8")
+        split = self.tool("prompt-ir", "init-manifest", "--package-dir", bundle_dir,
+                          "--ep", "E70", "--split-headings")
+        self.assertEqual(split["items"], 2)
+        manifest = load(bundle_dir / "manifest.json")
+        self.assertTrue(all(x["heading"] for x in manifest["items"]))
+        scanned = self.tool("prompt-ir", "scan", "--package-dir", bundle_dir)
+        self.assertEqual(scanned["counts"].get("drafted"), 2)
+        bodies = {x["id"]: x["placeholders"] for x in scanned["items"]}
+        self.assertEqual(bodies.get("E70-N01"), ["KF70-01"])
+        self.assertEqual(bodies.get("E70-N02"), ["KF70-02"])
 
 
 if __name__ == "__main__":

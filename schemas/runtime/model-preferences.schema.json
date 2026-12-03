@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "model-preferences",
+  "description": "项目级模型偏好与白名单（runtime.model_preferences）。只是项目策略，不等于平台能力；真实参数域以 CapabilityProfile 为准。",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "enforce": {
+      "type": "boolean",
+      "description": "true 时解析不出模型即判失败；false 时仅告警。"
+    },
+    "allowed": {
+      "type": "array",
+      "description": "项目允许的模型 id 白名单；空数组表示不按名单限制。",
+      "items": {
+        "type": "string"
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "description": "按用途的默认模型。常用键 kf/asset/image/video/default，允许扩展用途键。",
+      "properties": {
+        "kf": { "type": ["string", "null"] },
+        "asset": { "type": ["string", "null"] },
+        "image": { "type": ["string", "null"] },
+        "video": { "type": ["string", "null"] },
+        "default": { "type": ["string", "null"] }
+      },
+      "additionalProperties": {
+        "type": ["string", "null"]
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "description": "按模型 id 记录的项目参数基线；字段必须符合对应模型的 inputContract。",
+      "additionalProperties": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

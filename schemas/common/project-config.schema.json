@@ -43,6 +43,18 @@
     "prompt_profile": {
       "type": "object"
     },
+    "prompt_package": {
+      "type": "object",
+      "description": "文本侧生成后建议落本地提示词文件包（Markdown+manifest）。recommended 默认建议但不强制；enforce=true 时 check-package 未就绪才阻断。",
+      "properties": {
+        "recommended": { "type": "boolean" },
+        "enforce": { "type": "boolean" },
+        "layout": { "type": "string", "enum": ["typed", "bundle", "free"] },
+        "file_template": { "type": "string" },
+        "track_sources": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
     "camera_policy": {
       "type": "object"
     },
@@ -65,7 +77,16 @@
       "type": "object"
     },
     "runtime": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "adapter": { "type": "string" },
+        "model_preferences": {
+          "type": "object",
+          "description": "结构见 schemas/runtime/model-preferences.schema.json；项目偏好不等于平台能力。"
+        },
+        "batch_limits": { "type": "object" }
+      },
+      "additionalProperties": true
     },
     "approvals": {
       "type": "object"
