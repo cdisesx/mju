@@ -23,7 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DEFAULT_TARGET = Path(os.environ.get("MJU_TARGET") or Path.home() / ".agents" / "skills" / "mju")
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", "node_modules"}
-SKIP_FILES = {".DS_Store", "Thumbs.db"}
+# 版本库与本地配置不属于分发内容：不公开清单更不该散布到安装位置
+SKIP_FILES = {".DS_Store", "Thumbs.db", ".gitignore", ".gitattributes", ".local-markers.json"}
 
 
 def digest(path: Path) -> str:
