@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "story-unit",
+  "type": "object",
+  "required": [
+    "unit_id",
+    "parent_id",
+    "ev_refs",
+    "objective",
+    "turn",
+    "required",
+    "forbidden",
+    "next_boundary",
+    "open_loop_refs",
+    "source_refs",
+    "version",
+    "canon_status",
+    "selected",
+    "metric_scope"
+  ],
+  "properties": {
+    "unit_id": {
+      "type": "string"
+    },
+    "parent_id": {
+      "type": "string"
+    },
+    "ev_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "objective": {
+      "type": "string"
+    },
+    "turn": {
+      "type": "string"
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "forbidden": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "next_boundary": {
+      "type": "string"
+    },
+    "open_loop_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "version": {
+      "type": "string"
+    },
+    "variant_group": {
+      "type": "string"
+    },
+    "canon_status": {
+      "type": "string",
+      "enum": [
+        "main",
+        "variant",
+        "experiment"
+      ]
+    },
+    "selected": {
+      "type": "boolean"
+    },
+    "metric_scope": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

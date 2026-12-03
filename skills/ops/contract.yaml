@@ -1,0 +1,90 @@
+{
+  "contract_version": 1,
+  "skill_id": "ops",
+  "skill_version": "1.0.0",
+  "protocol_version": 1,
+  "inputs": [
+    "用户目标、项目配置、已有产物版本、授权范围与 run-context"
+  ],
+  "outputs": [
+    "Dispatch、run-context、SkillResult、ExecutionReceipt 汇总、residual_risks"
+  ],
+  "config_sections": [
+    "paths",
+    "approvals",
+    "runtime"
+  ],
+  "write_scope": [
+    "dispatch",
+    "run-context",
+    "execution-receipt-summary"
+  ],
+  "tools": [
+    "protocol-validator"
+  ],
+  "work_modes": [
+    "batch",
+    "focus"
+  ],
+  "validation": {
+    "schema_first": true,
+    "semantic_review": "model_or_human",
+    "short_result": true
+  },
+  "tests": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "S01"
+  ],
+  "budgets": {
+    "skill_chars": 8000,
+    "config_section_chars": 500,
+    "run_context_chars": 1200
+  },
+  "responsibilities": [
+    {
+      "id": "F-GOV-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-GOV-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-GOV-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-GOV-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-GOV-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-GOV-06",
+      "delivery": "full"
+    },
+    {
+      "id": "F-GOV-07",
+      "delivery": "full"
+    },
+    {
+      "id": "F-GOV-08",
+      "delivery": "full"
+    },
+    {
+      "id": "F-DEV-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-DEV-02",
+      "delivery": "full"
+    }
+  ]
+}

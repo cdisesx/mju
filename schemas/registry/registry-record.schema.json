@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "registry-record",
+  "type": "object",
+  "required": [
+    "project_id",
+    "id",
+    "kind",
+    "semantic_key",
+    "record_version",
+    "lifecycle",
+    "versions",
+    "production",
+    "external_mappings",
+    "state_refs",
+    "archive_refs"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "semantic_key": {
+      "type": "string"
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "parent_id": {
+      "type": "string"
+    },
+    "record_version": {
+      "type": "integer"
+    },
+    "lifecycle": {
+      "type": "string"
+    },
+    "current_version_ref": {
+      "type": "string"
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "production": {
+      "type": "object"
+    },
+    "external_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "state_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "archive_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

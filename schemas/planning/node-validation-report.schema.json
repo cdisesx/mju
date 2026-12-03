@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "node-validation-report",
+  "type": "object",
+  "required": [
+    "node_ref",
+    "status",
+    "issues",
+    "checked_hashes"
+  ],
+  "properties": {
+    "node_ref": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "checked_hashes": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

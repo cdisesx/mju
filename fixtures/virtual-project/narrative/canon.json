@@ -1,0 +1,40 @@
+[
+  {
+    "canon_id": "CANON_SYSTEM",
+    "effective_range": "ARC_A",
+    "exceptions": [
+      "CHAR_EXCEPTION"
+    ],
+    "kind": "system",
+    "scope": "global",
+    "source_ref": {
+      "source_id": "SRC_A"
+    },
+    "status": "active",
+    "value": "系统事件必须在状态与对白功能中保持一致"
+  },
+  {
+    "canon_id": "CANON_LEVEL",
+    "effective_range": "U001-U003",
+    "exceptions": [],
+    "kind": "character",
+    "scope": "角色甲",
+    "source_ref": {
+      "source_id": "SRC_A"
+    },
+    "status": "active",
+    "value": "当前等级变化必须有事件证据"
+  },
+  {
+    "canon_id": "CHAR_EXCEPTION",
+    "effective_range": "U001",
+    "exceptions": [],
+    "kind": "character_exception",
+    "scope": "角色乙",
+    "source_ref": {
+      "source_id": "SRC_A"
+    },
+    "status": "active",
+    "value": "角色乙仅在本单元不受一般规则限制"
+  }
+]

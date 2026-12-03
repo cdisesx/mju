@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "focus-packet",
+  "type": "object",
+  "required": [
+    "packet_id",
+    "unit_id",
+    "state_version",
+    "objective",
+    "source_refs",
+    "canon_anchors",
+    "state_before",
+    "previous_result",
+    "future",
+    "required",
+    "forbidden",
+    "creative_space",
+    "output_contract"
+  ],
+  "properties": {
+    "packet_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "state_version": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "canon_anchors": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "state_before": {
+      "type": "object"
+    },
+    "previous_result": {
+      "type": "string"
+    },
+    "future": {
+      "type": "object"
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "forbidden": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "creative_space": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "output_contract": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

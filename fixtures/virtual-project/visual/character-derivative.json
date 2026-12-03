@@ -1,0 +1,10 @@
+{
+  "change_region": "表情",
+  "handoff_ref": "EXTERNAL_CHARACTER_A",
+  "parent_ref": "C01",
+  "preserve": [
+    "身份锚点"
+  ],
+  "source_version": "1",
+  "status": "planned"
+}

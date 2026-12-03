@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "production-commit",
+  "type": "object",
+  "required": [
+    "id",
+    "expected_record_version",
+    "intake_type",
+    "lifecycle",
+    "artifact_refs",
+    "external_mappings",
+    "verification_ref",
+    "idempotency_key"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "expected_record_version": {
+      "type": "integer"
+    },
+    "intake_type": {
+      "type": "string",
+      "enum": [
+        "new",
+        "process_copy",
+        "selected_replacement",
+        "takeover",
+        "placeholder"
+      ]
+    },
+    "lifecycle": {
+      "type": "string"
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "external_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "verification_ref": {
+      "type": "string"
+    },
+    "idempotency_key": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

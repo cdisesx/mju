@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reference-semantics",
+  "type": "object",
+  "required": [
+    "slot",
+    "entity_or_asset_ref",
+    "role",
+    "source_role",
+    "inherit",
+    "exclude"
+  ],
+  "properties": {
+    "slot": {
+      "type": "string"
+    },
+    "entity_or_asset_ref": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "source_role": {
+      "type": "string",
+      "enum": [
+        "generated_node",
+        "imported_copy",
+        "external_media",
+        "selected_version",
+        "derived_frame"
+      ]
+    },
+    "inherit": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "state_delta": {
+      "type": "object"
+    },
+    "source_ref": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "artifact-ref",
+  "type": "object",
+  "required": [
+    "kind",
+    "id",
+    "schema_version",
+    "version",
+    "uri",
+    "hash",
+    "producer",
+    "status"
+  ],
+  "properties": {
+    "kind": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "uri": {
+      "type": "string"
+    },
+    "hash": {
+      "type": "string"
+    },
+    "producer": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

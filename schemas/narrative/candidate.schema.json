@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "candidate",
+  "type": "object",
+  "required": [
+    "candidate_id",
+    "unit_id",
+    "state_version",
+    "artifact_candidates",
+    "coverage",
+    "state_delta",
+    "claims",
+    "intentional_callbacks"
+  ],
+  "properties": {
+    "candidate_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "state_version": {
+      "type": "string"
+    },
+    "artifact_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "state_delta": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "intentional_callbacks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "execution-receipt",
+  "type": "object",
+  "required": [
+    "request_id",
+    "idempotency_key",
+    "status",
+    "external_refs",
+    "readback_refs",
+    "task_refs",
+    "media_refs"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "prepared",
+        "written",
+        "verified",
+        "waiting",
+        "failed",
+        "unknown"
+      ]
+    },
+    "external_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "readback_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "task_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "media_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "rendered_text_hash": {
+      "type": "string"
+    },
+    "reference_order_hash": {
+      "type": "string"
+    },
+    "coordinate_readback_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "binding_verification": {
+      "type": "object"
+    },
+    "text_integrity": {
+      "type": "object"
+    },
+    "verification": {
+      "type": "object"
+    },
+    "issue": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

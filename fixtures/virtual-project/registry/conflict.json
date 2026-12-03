@@ -1,0 +1,54 @@
+{
+  "archive": [],
+  "counters": {
+    "character": 2
+  },
+  "policies": {
+    "character": {
+      "allocator": "sequence",
+      "auto_threshold": 0.8,
+      "namespace": "VIRTUAL",
+      "parent_kind": null,
+      "pattern": "X{seq:02d}",
+      "retired_id_policy": "never_reuse",
+      "reuse_policy": "same_semantic_reuses_id",
+      "semantic_key_fields": [
+        "kind",
+        "semantic_key",
+        "parent_id"
+      ],
+      "sequence_start": 1
+    }
+  },
+  "production_requests": {},
+  "project_id": "VIRTUAL",
+  "records": {
+    "X01": {
+      "archive_refs": [],
+      "current_version_ref": "X01@v1",
+      "entity_id": "character_a",
+      "external_mappings": [],
+      "id": "X01",
+      "kind": "character",
+      "lifecycle": "active",
+      "parent_id": "parent_old",
+      "production": {
+        "commits": [],
+        "image_required": "yes",
+        "status": "registered"
+      },
+      "project_id": "VIRTUAL",
+      "record_version": 1,
+      "semantic_key": "character_a.identity",
+      "state_refs": [],
+      "versions": [
+        {
+          "payload_hash": "sha256:old"
+        }
+      ]
+    }
+  },
+  "requests": {},
+  "reviews": {},
+  "schema_version": "1"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "source-ref",
+  "type": "object",
+  "required": [
+    "source_id",
+    "source_version_hash",
+    "locator",
+    "excerpt_hash"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "source_version_hash": {
+      "type": "string"
+    },
+    "locator": {
+      "type": "string"
+    },
+    "excerpt_hash": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

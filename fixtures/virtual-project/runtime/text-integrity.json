@@ -1,0 +1,25 @@
+{
+  "actual_bindings": [
+    {
+      "media": "MEDIA_B",
+      "slot": "scene"
+    }
+  ],
+  "actual_reference_order": [
+    "character_a",
+    "scene"
+  ],
+  "actual_text": "角色甲：台词五。\n",
+  "expected_bindings": [
+    {
+      "media": "MEDIA_A",
+      "slot": "scene"
+    }
+  ],
+  "expected_reference_order": [
+    "scene",
+    "character_a"
+  ],
+  "expected_text": "角色甲：台词5。\n",
+  "source_text": "台词5。"
+}

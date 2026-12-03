@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "asset-requirement",
+  "type": "object",
+  "required": [
+    "request_id",
+    "asset_type",
+    "semantic_key",
+    "id_required",
+    "image_required",
+    "derived_from",
+    "source_refs",
+    "reason",
+    "visual_owner"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "asset_type": {
+      "type": "string"
+    },
+    "semantic_key": {
+      "type": "string"
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "parent_ref": {
+      "type": "string"
+    },
+    "id_required": {
+      "type": "boolean"
+    },
+    "image_required": {
+      "type": "string",
+      "enum": [
+        "undecided",
+        "yes",
+        "no"
+      ]
+    },
+    "derived_from": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "reason": {
+      "type": "string"
+    },
+    "visual_owner": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,57 @@
+{
+  "archive": [],
+  "counters": {},
+  "policies": {
+    "character": {
+      "allocator": "sequence",
+      "auto_threshold": 0.8,
+      "namespace": "VIRTUAL",
+      "parent_kind": null,
+      "pattern": "X{seq:02d}",
+      "retired_id_policy": "never_reuse",
+      "reuse_policy": "same_semantic_reuses_id",
+      "semantic_key_fields": [
+        "kind",
+        "semantic_key",
+        "parent_id"
+      ],
+      "sequence_start": 1
+    },
+    "effect": {
+      "allocator": "sequence",
+      "auto_threshold": 0.8,
+      "namespace": "VIRTUAL",
+      "parent_kind": null,
+      "pattern": "X{seq:02d}",
+      "retired_id_policy": "never_reuse",
+      "reuse_policy": "same_semantic_reuses_id",
+      "semantic_key_fields": [
+        "kind",
+        "semantic_key",
+        "parent_id"
+      ],
+      "sequence_start": 1
+    },
+    "prop": {
+      "allocator": "sequence",
+      "auto_threshold": 0.8,
+      "namespace": "VIRTUAL",
+      "parent_kind": null,
+      "pattern": "X{seq:02d}",
+      "retired_id_policy": "never_reuse",
+      "reuse_policy": "same_semantic_reuses_id",
+      "semantic_key_fields": [
+        "kind",
+        "semantic_key",
+        "parent_id"
+      ],
+      "sequence_start": 1
+    }
+  },
+  "production_requests": {},
+  "project_id": "VIRTUAL",
+  "records": {},
+  "requests": {},
+  "reviews": {},
+  "schema_version": "1"
+}

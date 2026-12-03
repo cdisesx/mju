@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "project-config",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "profile_version",
+    "paths",
+    "narrative",
+    "numbering",
+    "pacing",
+    "approvals"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "profile_version": {
+      "type": "string"
+    },
+    "paths": {
+      "type": "object"
+    },
+    "narrative": {
+      "type": "object"
+    },
+    "numbering": {
+      "type": "object"
+    },
+    "pacing": {
+      "type": "object"
+    },
+    "scene_policy": {
+      "type": "object"
+    },
+    "asset_policy": {
+      "type": "object"
+    },
+    "prompt_profile": {
+      "type": "object"
+    },
+    "camera_policy": {
+      "type": "object"
+    },
+    "audio_policy": {
+      "type": "object"
+    },
+    "content_policy": {
+      "type": "object"
+    },
+    "canvas_policy": {
+      "type": "object"
+    },
+    "artifact_policy": {
+      "type": "object"
+    },
+    "metric_policy": {
+      "type": "object"
+    },
+    "impact_policy": {
+      "type": "object"
+    },
+    "runtime": {
+      "type": "object"
+    },
+    "approvals": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

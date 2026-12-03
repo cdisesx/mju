@@ -1,0 +1,181 @@
+{
+  "contract_version": 1,
+  "skill_id": "canvas",
+  "skill_version": "1.0.0",
+  "protocol_version": 1,
+  "inputs": [
+    "已接受 Shot、SceneContract、ActionScore、资产节点引用、CapabilityProfile、写入与生成授权"
+  ],
+  "outputs": [
+    "NodeContract、AssetRequirement、FramePlan、ContactPoseSpec、ImpactFramePlan、CanvasPlan、ExecutionReceipt、Layout/TextIntegrityReport"
+  ],
+  "config_sections": [
+    "runtime",
+    "pacing",
+    "asset_policy",
+    "impact_policy",
+    "canvas_policy",
+    "artifact_policy",
+    "approvals",
+    "content_policy"
+  ],
+  "write_scope": [
+    "node-contract",
+    "frame-plan",
+    "contact-pose-spec",
+    "impact-frame-plan",
+    "canvas-plan",
+    "canvas-node",
+    "execution-receipt"
+  ],
+  "tools": [
+    "plan-validator",
+    "tv-integrity"
+  ],
+  "work_modes": [
+    "batch"
+  ],
+  "validation": {
+    "schema_first": true,
+    "semantic_review": "model_or_human",
+    "short_result": true
+  },
+  "tests": [
+    "C06",
+    "C11",
+    "C12",
+    "C15",
+    "T01",
+    "T02",
+    "T08",
+    "T09",
+    "T10"
+  ],
+  "budgets": {
+    "skill_chars": 8000,
+    "config_section_chars": 500,
+    "run_context_chars": 1200
+  },
+  "responsibilities": [
+    {
+      "id": "F-PLN-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-PLN-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-PLN-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-PLN-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-PLN-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-PLN-06",
+      "delivery": "full"
+    },
+    {
+      "id": "F-PLN-07",
+      "delivery": "full"
+    },
+    {
+      "id": "F-KF-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-KF-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-KF-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-KF-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-KF-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-KF-06",
+      "delivery": "full"
+    },
+    {
+      "id": "F-KF-07",
+      "delivery": "full"
+    },
+    {
+      "id": "F-KF-08",
+      "delivery": "full"
+    },
+    {
+      "id": "F-KF-09",
+      "delivery": "contract_only"
+    },
+    {
+      "id": "F-TV-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-06",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-07",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-08",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-09",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-10",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-11",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-12",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-13",
+      "delivery": "full"
+    },
+    {
+      "id": "F-TV-14",
+      "delivery": "full"
+    }
+  ]
+}

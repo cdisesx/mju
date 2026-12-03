@@ -1,0 +1,189 @@
+{
+  "contract_version": 1,
+  "skill_id": "asset",
+  "skill_version": "1.0.0",
+  "protocol_version": 1,
+  "inputs": [
+    "角色/场景/物件/招式 canon、StyleProfile、SceneContract、AssetRequirement、持有与状态段"
+  ],
+  "outputs": [
+    "StyleProfile 引用、CharacterAsset(R/C/X/群像)、SceneAsset(M/L/S)、PropAsset(P/F)、EffectAsset(U)、ReferenceSemantics"
+  ],
+  "config_sections": [
+    "prompt_profile",
+    "asset_policy",
+    "scene_policy",
+    "content_policy"
+  ],
+  "write_scope": [
+    "style-profile",
+    "character-asset",
+    "r-identity",
+    "c-look",
+    "derivative-handoff",
+    "scene-asset",
+    "m-master",
+    "l-layout",
+    "s-shot",
+    "prop-asset",
+    "effect-asset"
+  ],
+  "tools": [],
+  "work_modes": [
+    "batch",
+    "focus"
+  ],
+  "validation": {
+    "schema_first": true,
+    "semantic_review": "model_or_human",
+    "short_result": true
+  },
+  "tests": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C10",
+    "C14"
+  ],
+  "budgets": {
+    "skill_chars": 8000,
+    "config_section_chars": 500,
+    "run_context_chars": 1200
+  },
+  "responsibilities": [
+    {
+      "id": "F-STY-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-STY-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-STY-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-STY-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-STY-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-CHR-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-CHR-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-CHR-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-CHR-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-CHR-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-CHR-06",
+      "delivery": "full"
+    },
+    {
+      "id": "F-CHR-07",
+      "delivery": "contract_only"
+    },
+    {
+      "id": "F-CHR-08",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ENV-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ENV-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ENV-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ENV-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ENV-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ENV-06",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ENV-07",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ENV-08",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ENV-09",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ENV-10",
+      "delivery": "full"
+    },
+    {
+      "id": "F-PRP-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-PRP-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-PRP-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-PRP-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-EFX-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-EFX-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-EFX-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-EFX-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-EFX-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-EFX-06",
+      "delivery": "full"
+    }
+  ]
+}

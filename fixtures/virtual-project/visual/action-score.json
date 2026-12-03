@@ -1,0 +1,37 @@
+{
+  "ability_sources": [
+    "CANON_LEVEL"
+  ],
+  "action_id": "ACT_A",
+  "beats": [
+    {
+      "id": "BEAT_A",
+      "impact": "命中",
+      "result": "退后",
+      "start": "起势"
+    }
+  ],
+  "content_rating_policy": "CONTENT_A",
+  "effect_requests": [
+    {
+      "effect_class": "形状甲",
+      "reference_timing": [
+        "BEAT_A"
+      ],
+      "shape": "弧状"
+    }
+  ],
+  "keyframe_anchors": [
+    "CONTACT_A"
+  ],
+  "participants": [
+    "角色甲",
+    "角色乙"
+  ],
+  "physical_consequences": [
+    "位置变化"
+  ],
+  "power_relation": "项目设定",
+  "proposed_state_delta": [],
+  "unit_ref": "U002"
+}

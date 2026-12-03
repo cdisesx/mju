@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "canon-entry",
+  "type": "object",
+  "required": [
+    "canon_id",
+    "kind",
+    "scope",
+    "value",
+    "exceptions",
+    "source_ref",
+    "status"
+  ],
+  "properties": {
+    "canon_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "effective_range": {
+      "type": "string"
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_ref": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "active",
+        "superseded"
+      ]
+    },
+    "decision_ref": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

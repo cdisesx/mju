@@ -1,0 +1,21 @@
+{
+  "adapter": "fake",
+  "cache_scope": "test",
+  "contract_hash": "sha256:contract-a",
+  "duration_domain": {
+    "max_ms": 30000,
+    "min_ms": 500
+  },
+  "fetched_at": "fixture-time",
+  "model": "model-a",
+  "node_type": "video",
+  "parameter_schema_ref": "PARAM_A",
+  "raw_contract_ref": "RAW_A",
+  "reference_limits": {
+    "max_refs": 4
+  },
+  "supported_modes": [
+    "image",
+    "video"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dialogue-cue",
+  "type": "object",
+  "required": [
+    "cue_id",
+    "speaker",
+    "text",
+    "text_hash",
+    "source_ref"
+  ],
+  "properties": {
+    "cue_id": {
+      "type": "string"
+    },
+    "speaker": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "text_hash": {
+      "type": "string"
+    },
+    "voice": {
+      "type": "string"
+    },
+    "emotion": {
+      "type": "string"
+    },
+    "offscreen": {
+      "type": "boolean"
+    },
+    "lip_sync": {
+      "type": "boolean"
+    },
+    "source_ref": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

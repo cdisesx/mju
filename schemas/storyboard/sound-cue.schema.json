@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sound-cue",
+  "type": "object",
+  "required": [
+    "cue_id",
+    "kind",
+    "value",
+    "crosses_cut"
+  ],
+  "properties": {
+    "cue_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "ambience",
+        "action",
+        "effect",
+        "silence"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "source_ref": {
+      "type": "string"
+    },
+    "crosses_cut": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}

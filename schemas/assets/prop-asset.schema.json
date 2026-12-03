@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "prop-asset",
+  "type": "object",
+  "required": [
+    "asset_ref",
+    "kind",
+    "entity_id",
+    "ownership",
+    "dimensions",
+    "materials",
+    "state",
+    "visibility"
+  ],
+  "properties": {
+    "asset_ref": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "P",
+        "F"
+      ]
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "ownership": {
+      "type": "string"
+    },
+    "dimensions": {
+      "type": "object"
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "state": {
+      "type": "string"
+    },
+    "visibility": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

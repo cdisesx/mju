@@ -1,0 +1,23 @@
+{
+  "approved_ref": "APPROVAL_A",
+  "aspect_defaults": {},
+  "color_temperature": "项目配置",
+  "composition_defaults": {},
+  "global_negative": [
+    "避免身份漂移"
+  ],
+  "lighting": "项目配置",
+  "materials": "项目配置",
+  "palette": "项目配置",
+  "prompt_framework_version": "1",
+  "reference_policy_ref": "REF_POLICY_A",
+  "slot_schema_ref": "SLOT_A",
+  "status": "approved",
+  "style_id": "ST001",
+  "style_version": "1",
+  "tone": "项目配置",
+  "trial_evidence_refs": [
+    "TRIAL_A"
+  ],
+  "visual_statement": "统一、清晰的中性视觉风格"
+}

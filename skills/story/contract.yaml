@@ -1,0 +1,128 @@
+{
+  "contract_version": 1,
+  "skill_id": "story",
+  "skill_version": "1.0.0",
+  "protocol_version": 1,
+  "inputs": [
+    "原文与来源定位、hash、canon 冲突裁定、项目叙事层级与节奏配置、前一状态版本"
+  ],
+  "outputs": [
+    "SourceIndex、CanonEntry、StoryUnit(EV/BEAT/PU/Episode)、OpenLoop、NarrativeState、FocusPacket/Candidate/FocusCommit"
+  ],
+  "config_sections": [
+    "paths",
+    "narrative",
+    "pacing"
+  ],
+  "write_scope": [
+    "canon",
+    "narrative-structure",
+    "state-facts",
+    "focus-commit"
+  ],
+  "tools": [
+    "focus-loop"
+  ],
+  "work_modes": [
+    "focus"
+  ],
+  "validation": {
+    "schema_first": true,
+    "semantic_review": "model_or_human",
+    "short_result": true
+  },
+  "tests": [
+    "C07",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+  ],
+  "budgets": {
+    "skill_chars": 6000,
+    "config_section_chars": 500,
+    "run_context_chars": 1200
+  },
+  "responsibilities": [
+    {
+      "id": "F-SRC-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-SRC-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-SRC-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-SRC-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-06",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-07",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-08",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-09",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-10",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-11",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-12",
+      "delivery": "full"
+    },
+    {
+      "id": "F-NAR-13",
+      "delivery": "full"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "asset_refs": [
+    "M01",
+    "S01"
+  ],
+  "axis": {
+    "axis_id": "AXIS_A",
+    "crossing": "运动越轴",
+    "evidence": "可见移动"
+  },
+  "blocking": [
+    {
+      "character": "角色甲",
+      "facing": "角色乙",
+      "from": "入口",
+      "to": "中心"
+    }
+  ],
+  "camera_requests": [
+    {
+      "framing": "中景",
+      "shot_id": "SH001",
+      "camera_id": "CAM1"
+    }
+  ],
+  "continuity_invariants": [
+    "出入口不变"
+  ],
+  "geometry_ref": "M01",
+  "scene_id": "SC_A",
+  "scene_state_ref": "SCENE_STATE_A",
+  "state_version": "1",
+  "time_group": {
+    "light": "光源甲",
+    "time": "时段甲",
+    "weather": "天气甲"
+  },
+  "unit_ref": "U001",
+  "layout_ref": "单机位·无 L"
+}

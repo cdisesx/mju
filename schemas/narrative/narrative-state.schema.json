@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "narrative-state",
+  "type": "object",
+  "required": [
+    "state_version",
+    "timeline_cursor",
+    "characters",
+    "system",
+    "scene",
+    "props",
+    "open_loops",
+    "recent_expression_window"
+  ],
+  "properties": {
+    "state_version": {
+      "type": "string"
+    },
+    "timeline_cursor": {
+      "type": "string"
+    },
+    "characters": {
+      "type": "object"
+    },
+    "system": {
+      "type": "object"
+    },
+    "scene": {
+      "type": "object"
+    },
+    "props": {
+      "type": "object"
+    },
+    "open_loops": {
+      "type": "object"
+    },
+    "recent_expression_window": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,17 @@
+{
+  "frame_sequence": [
+    "FRAME_A"
+  ],
+  "handoff_ref": "EXTERNAL_POST_A",
+  "method": "extract_repaint",
+  "plan_id": "IMPACT_A",
+  "rejoin_contract": "回接原时间轨",
+  "source_media_ref": "MEDIA_A",
+  "status": "planned",
+  "timing": [
+    {
+      "at_ms": 1200,
+      "frame": "FRAME_A"
+    }
+  ]
+}

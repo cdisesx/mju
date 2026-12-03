@@ -1,0 +1,83 @@
+{
+  "blocks": [
+    {
+      "action": "动作前半",
+      "camera": "中景",
+      "end_ms": 1500,
+      "start_ms": 0,
+      "visual": "角色甲开始动作"
+    },
+    {
+      "action": "动作后半",
+      "camera": "中景",
+      "end_ms": 3000,
+      "start_ms": 1500,
+      "visual": "角色甲完成动作"
+    }
+  ],
+  "content_policy_ref": "CONTENT_A",
+  "dialogue": [
+    {
+      "cue_id": "Q005",
+      "emotion": "中性",
+      "end_ms": 600,
+      "lip_sync": true,
+      "offscreen": false,
+      "source_ref": "SRC_A",
+      "speaker": "角色甲",
+      "start_ms": 0,
+      "text": "台词5。",
+      "text_hash": "sha256:b72f926c8d4f1ba20966b49cb7e3c914b8e5fac034a6804584e2b2130f59ad71",
+      "voice": "项目配置声线"
+    }
+  ],
+  "extensions": {
+    "duration_ms": 3000,
+    "scene_meta": {
+      "true_cameras": 1,
+      "layout_ref": "单机位·无 L"
+    }
+  },
+  "global_constraints": [
+    "保持人物身份"
+  ],
+  "ir_version": "1",
+  "negative": [
+    "避免身份漂移"
+  ],
+  "negative_policy": "compact",
+  "node_ref": "N003",
+  "primary_critical_check_ref": "CHECK_N003",
+  "provenance": {
+    "board_version": "1",
+    "plan_version": "1"
+  },
+  "refs": [
+    {
+      "entity_or_asset_ref": "S01-01",
+      "exclude": [],
+      "inherit": [
+        "space"
+      ],
+      "role": "scene",
+      "slot": "scene",
+      "source_role": "selected_version",
+      "visible_characters": []
+    },
+    {
+      "entity_or_asset_ref": "C01",
+      "exclude": [],
+      "inherit": [
+        "identity"
+      ],
+      "role": "character",
+      "slot": "character_a",
+      "source_role": "selected_version",
+      "visible_characters": [
+        "角色甲"
+      ]
+    }
+  ],
+  "semantic_mode": "video",
+  "style_ref": "ST001@1"
+}

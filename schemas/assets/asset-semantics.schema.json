@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "asset-semantics",
+  "type": "object",
+  "required": [
+    "asset_type",
+    "semantic_key",
+    "entity_id",
+    "canonical_name",
+    "style_version",
+    "id_required",
+    "image_required",
+    "derived_from",
+    "source_refs",
+    "payload"
+  ],
+  "properties": {
+    "asset_type": {
+      "type": "string",
+      "enum": [
+        "R",
+        "C",
+        "M",
+        "S",
+        "P",
+        "F",
+        "U"
+      ]
+    },
+    "semantic_key": {
+      "type": "string"
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "canonical_name": {
+      "type": "string"
+    },
+    "parent_ref": {
+      "type": "string"
+    },
+    "owner_ref": {
+      "type": "string"
+    },
+    "location_ref": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "camera": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string"
+    },
+    "style_version": {
+      "type": "string"
+    },
+    "id_required": {
+      "type": "boolean"
+    },
+    "image_required": {
+      "type": "string"
+    },
+    "derived_from": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "visibility": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

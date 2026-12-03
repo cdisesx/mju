@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reconcile-report",
+  "type": "object",
+  "required": [
+    "status",
+    "missing",
+    "false_complete",
+    "stray",
+    "inconsistent",
+    "report_ref"
+  ],
+  "properties": {
+    "status": {
+      "type": "string"
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "false_complete": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "stray": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "inconsistent": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "report_ref": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

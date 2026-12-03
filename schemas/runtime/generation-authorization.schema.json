@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "generation-authorization",
+  "type": "object",
+  "required": [
+    "batch_id",
+    "approved_node_ids",
+    "model",
+    "parameters",
+    "max_tasks",
+    "budget",
+    "approved_by",
+    "approved_at"
+  ],
+  "properties": {
+    "batch_id": {
+      "type": "string"
+    },
+    "approved_node_ids": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "model": {
+      "type": "string"
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "max_tasks": {
+      "type": "integer"
+    },
+    "budget": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,23 @@
+{
+  "contacts": [
+    {
+      "a": "角色甲右手",
+      "b": "角色乙左肩"
+    }
+  ],
+  "facing": [
+    "相向"
+  ],
+  "framing_scope": "双人",
+  "participants": [
+    "角色甲",
+    "角色乙"
+  ],
+  "relationship_positions": [
+    "角色甲在左"
+  ],
+  "visible_characters": [
+    "角色甲",
+    "角色乙"
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "board_id": "BOARD_A",
+  "shots": [
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [
+        {
+          "cue_id": "Q001",
+          "emotion": "中性",
+          "end_ms": 600,
+          "lip_sync": true,
+          "offscreen": false,
+          "source_ref": "SRC_A",
+          "speaker": "角色甲",
+          "start_ms": 0,
+          "text": "台词1。",
+          "text_hash": "sha256:ed2e46c3d157594c305abdb7f466e046cfa9650ba3e9c03bf7522ef300509095",
+          "voice": "项目配置声线"
+        }
+      ],
+      "duration_basis_ref": null,
+      "duration_mode": "calculated",
+      "duration_ms": 1000,
+      "ev_refs": [
+        "EV001"
+      ],
+      "fixed_reason": null,
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1000,
+      "shot_id": "SH001",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A001",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U001",
+      "visual_action": "角色甲完成动作1"
+    },
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [],
+      "duration_basis_ref": "SRC_A",
+      "duration_mode": "fixed",
+      "duration_ms": 1200,
+      "ev_refs": [
+        "EV001"
+      ],
+      "fixed_reason": "动作停顿需要固定长度",
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1200,
+      "shot_id": "SH002",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A002",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U001",
+      "visual_action": "角色甲完成动作2"
+    },
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [
+        {
+          "cue_id": "Q003",
+          "emotion": "中性",
+          "end_ms": 600,
+          "lip_sync": true,
+          "offscreen": false,
+          "source_ref": "SRC_A",
+          "speaker": "角色甲",
+          "start_ms": 0,
+          "text": "台词3。",
+          "text_hash": "sha256:6a2de96d90b391610658f40613d32255df662aa11ecbfd3454b995f40fec67f0",
+          "voice": "项目配置声线"
+        }
+      ],
+      "duration_basis_ref": null,
+      "duration_mode": "calculated",
+      "duration_ms": 1500,
+      "ev_refs": [
+        "EV002"
+      ],
+      "fixed_reason": null,
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1500,
+      "shot_id": "SH003",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A003",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U002",
+      "visual_action": "角色甲完成动作3"
+    },
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [],
+      "duration_basis_ref": null,
+      "duration_mode": "calculated",
+      "duration_ms": 1300,
+      "ev_refs": [
+        "EV002"
+      ],
+      "fixed_reason": null,
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1300,
+      "shot_id": "SH004",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A004",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U002",
+      "visual_action": "角色甲完成动作4"
+    },
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [
+        {
+          "cue_id": "Q005",
+          "emotion": "中性",
+          "end_ms": 600,
+          "lip_sync": true,
+          "offscreen": false,
+          "source_ref": "SRC_A",
+          "speaker": "角色甲",
+          "start_ms": 0,
+          "text": "台词5。",
+          "text_hash": "sha256:b72f926c8d4f1ba20966b49cb7e3c914b8e5fac034a6804584e2b2130f59ad71",
+          "voice": "项目配置声线"
+        }
+      ],
+      "duration_basis_ref": null,
+      "duration_mode": "calculated",
+      "duration_ms": 1400,
+      "ev_refs": [
+        "EV003"
+      ],
+      "fixed_reason": null,
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1400,
+      "shot_id": "SH005",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A005",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U003",
+      "visual_action": "角色甲完成动作5"
+    },
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [],
+      "duration_basis_ref": null,
+      "duration_mode": "calculated",
+      "duration_ms": 1600,
+      "ev_refs": [
+        "EV003"
+      ],
+      "fixed_reason": null,
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1600,
+      "shot_id": "SH006",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A006",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U003",
+      "visual_action": "角色甲完成动作6"
+    }
+  ],
+  "units": [
+    {
+      "canon_status": "main",
+      "ev_refs": [
+        "EV001"
+      ],
+      "forbidden": [
+        "禁用事实"
+      ],
+      "metric_scope": [
+        "main"
+      ],
+      "next_boundary": "U002",
+      "objective": "建立当前目标",
+      "open_loop_refs": [
+        "LOOP_A"
+      ],
+      "parent_id": "ARC_A",
+      "required": [
+        "REQ_ACTION",
+        "REQ_SYSTEM"
+      ],
+      "selected": true,
+      "source_refs": [
+        {
+          "source_id": "SRC_A"
+        }
+      ],
+      "turn": "系统事件改变选择",
+      "unit_id": "U001",
+      "version": "1"
+    },
+    {
+      "canon_status": "main",
+      "ev_refs": [
+        "EV002"
+      ],
+      "forbidden": [],
+      "metric_scope": [
+        "main"
+      ],
+      "next_boundary": "U003",
+      "objective": "处理选择后果",
+      "open_loop_refs": [
+        "LOOP_A"
+      ],
+      "parent_id": "ARC_A",
+      "required": [
+        "REQ_RESULT"
+      ],
+      "selected": true,
+      "source_refs": [
+        {
+          "source_id": "SRC_A"
+        }
+      ],
+      "turn": "角色关系改变",
+      "unit_id": "U002",
+      "version": "1"
+    },
+    {
+      "canon_status": "main",
+      "ev_refs": [
+        "EV003"
+      ],
+      "forbidden": [],
+      "metric_scope": [
+        "main"
+      ],
+      "next_boundary": "U_FUTURE",
+      "objective": "完成当前结算",
+      "open_loop_refs": [
+        "LOOP_A"
+      ],
+      "parent_id": "ARC_A",
+      "required": [
+        "REQ_CLOSE"
+      ],
+      "selected": true,
+      "source_refs": [
+        {
+          "source_id": "SRC_A"
+        }
+      ],
+      "turn": "开放承诺仍保留",
+      "unit_id": "U003",
+      "version": "1"
+    },
+    {
+      "canon_status": "variant",
+      "ev_refs": [
+        "EV002"
+      ],
+      "forbidden": [],
+      "metric_scope": [
+        "variant"
+      ],
+      "next_boundary": "U003",
+      "objective": "备选处理",
+      "open_loop_refs": [],
+      "parent_id": "U002",
+      "required": [],
+      "selected": false,
+      "source_refs": [
+        {
+          "source_id": "SRC_A"
+        }
+      ],
+      "turn": "备选转折",
+      "unit_id": "U_VARIANT",
+      "variant_group": "VG_A",
+      "version": "1"
+    }
+  ]
+}

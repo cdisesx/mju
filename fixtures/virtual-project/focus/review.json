@@ -1,0 +1,8 @@
+{
+  "candidate_hash": "sha256:58fd6cfd1dc40403d66030e0c651ac09ad720cd3d9d0ada9eec13f98c23184d6",
+  "checker": "human-fixture",
+  "issues": [],
+  "resolutions": [],
+  "reviewed_at": "fixture-time",
+  "verdict": "pass"
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "prompt-snapshot",
+  "type": "object",
+  "required": [
+    "ir_ref",
+    "rendered_text_hash",
+    "external_node_refs",
+    "media_refs",
+    "frozen_at"
+  ],
+  "properties": {
+    "ir_ref": {
+      "type": "string"
+    },
+    "rendered_text_hash": {
+      "type": "string"
+    },
+    "external_node_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "media_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "frozen_at": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

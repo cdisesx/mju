@@ -1,0 +1,8 @@
+{
+  "base_ref": "ACT_A",
+  "handoff_ref": "EXTERNAL_ACTION_A",
+  "relation": "alternative",
+  "selected": false,
+  "status": "planned",
+  "variant_group": "VG_A"
+}

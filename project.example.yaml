@@ -1,0 +1,203 @@
+# 通用漫剧项目配置模板
+# 使用方法：复制为项目自己的 project.yaml，再按注释填写。
+# 总体规则：null 表示“尚未提供项目硬值”，不是 0，也不是沿用旧项目默认值。
+# 涉及数值、模型或平台能力时，缺配置会阻塞相关步骤，或改为读取当前 CapabilityProfile。
+
+# 配置结构版本。用于 Schema 兼容，不等于项目内容版本。
+schema_version: "1"
+# 项目稳定唯一标识；Registry、Focus 和执行记录都用它隔离数据。
+project_id: "replace-me"
+# 项目配置版本。每次修改配置都应递增，并记录受影响产物；不要静默改冻结稿。
+profile_version: "1"
+
+# 各类权威产物的位置。相对路径以项目工作根目录为基准，不要求所有项目目录同名。
+paths:
+  # 原文、小说或故事材料。
+  source: "./source"
+  # 已裁定的静态世界/角色 canon。
+  canon: "./canon"
+  # 当前时间线的动态 NarrativeState；与 canon 分开保存。
+  narrative_state: "./state"
+  # Registry、编号策略和生产台账。
+  registry: "./registry"
+  # 结构化分镜正文与阅读版。
+  storyboard: "./storyboard"
+  # NodeContract、首帧和接链计划。
+  plans: "./plans"
+  # Prompt IR、渲染文本、快照和 diff。
+  prompts: "./prompts"
+  # 图片、视频、音轨及验收证据。
+  media: "./media"
+  # run-context、Focus journal、执行回执和恢复记录。
+  runs: "./runs"
+
+narrative:
+  # 故事层级及父子顺序。EV=事件，BEAT=戏剧拍，PU=连续故事单元，EPISODE=分集。
+  hierarchy: [EV, BEAT, PU, EPISODE]
+  # Focus 每次集中创作的单元；可选 BEAT 或 PU，决定 begin/check/commit 的粒度。
+  focus_unit: PU
+  # 正片镜号使用的编号策略键，需能在 numbering.policies 中找到。
+  shot_id_kind: SHOT
+  # 番外、变体、实验稿使用的额外命名空间；不要与正片镜号混用。
+  extra_namespaces: []
+  # 来源材料格式说明。当前确定性工具消费结构化 JSON，不解析旧 Markdown 表格。
+  source_format: "structured"
+
+numbering:
+  # 统一由 Registry 分配和判重；各技能不得自行抢号。
+  allocator: registry
+  # 按 kind 配置 IdPolicy。创作时只读取当前 kind，不加载整张编号表。
+  # 每项可配置：allocator、pattern、sequence_start、semantic_key_fields、parent_kind、
+  # reuse_policy、retired_id_policy、auto_threshold。已发及归档 ID 均不得重用。
+  # 示例：
+  # policies:
+  #   character:
+  #     allocator: sequence
+  #     pattern: "C{seq:02d}"
+  #     sequence_start: 1
+  #     semantic_key_fields: [kind, semantic_key, parent_id]
+  #     reuse_policy: same_semantic_reuses_id
+  #     retired_id_policy: never_reuse
+  #     auto_threshold: 0.8
+  policies: {}
+
+pacing:
+  # 目标集长（毫秒）。null=不设置集长硬门；不要在通用工具中预填数值。
+  episode_target_ms: null
+  # 单镜时长上限（毫秒）。超出时需 fixed/waiver 及依据；null=未设置上限。
+  shot_max_ms: null
+  # 项目配音语速（字/秒），用于估算台词时长和静音；null=不估算，不暗用经验值。
+  dialogue_chars_per_second: null
+  # 静音时长占比预算，取值 0–1；null=不做比例门禁。
+  silence_budget_ratio: null
+  # 允许固定时长的镜头类型/规则及原因，例如复杂动作、音乐节拍。
+  fixed_duration_exceptions: []
+  # 豁免项目门禁的规则；每项应包含适用范围、原因和批准依据。
+  waivers: []
+  # 时长取整步长（毫秒）；null=不额外取整。
+  rounding_ms: null
+
+scene_policy:
+  # M 全览至少应支持的真实独立机位数；null=由项目评审，不设统一数值门。
+  m_min_true_cameras: null
+  # 时间/天气变化时 S 的注册策略，例如 new_id 或 version_only。
+  s_time_variant: new_id
+  # 是否允许从已验收 M 派生 S；false 时只能走独立场景制作流程。
+  allow_derived_images: true
+
+asset_policy:
+  # 未判断前保持 undecided；可选 yes/no/undecided。编号需求与出图需求始终分开。
+  default_image_required: undecided
+  # 新角色出现多少镜后建议建立 R 身份母版；null=按复用与身份风险判断，不设固定阈值。
+  new_character_r_after_shots: null
+  # C 定妆的状态准入。fixed_only=只有稳定状态段才建 C，每镜变化留在 STATE。
+  c_state_policy: fixed_only
+  # 是否要求道具可见性验收；局部可见、遮挡和完整可见应分别记录。
+  prop_visibility_acceptance: true
+  # 特效按形状精度、复用和参考角色分类决定是否出图，不统一强制 U 图。
+  effect_policy: classified
+
+prompt_profile:
+  # 当前锁定的 StyleProfile 引用。正式渲染前必须提供且状态为 approved。
+  style_profile_ref: null
+  # 图片提示词框架键；default 指 StyleProfile 中的默认槽位框架，不是旧项目模板。
+  image_framework: default
+  # 分镜展示/阅读版模板键；没有自定义模板时可保留 project_default。
+  storyboard_template: project_default
+  # 视频框架键。block_dialogue_v1=视觉块与独立对白轨，由 Prompt IR 确定性渲染。
+  video_framework: block_dialogue_v1
+  # 负面约束展开策略：compact=精简，detailed=详细；具体内容仍由项目提供。
+  negative_policy: compact
+
+camera_policy:
+  # 项目焦段偏好，按镜头用途配置；空对象=不指定。
+  lens_preferences: {}
+  # 运镜默认表达，按项目风格配置；不会覆盖单镜 CameraSpec。
+  movement_defaults: {}
+  # 景别、运镜或镜头数量预算；空对象=不设置统一预算。
+  shot_budgets: {}
+
+audio_policy:
+  # 项目音乐策略键。不是全局禁音乐或强制音乐；具体约束由项目定义。
+  music: project_default
+  # 对白连续方式。cue_based=以 DialogueCue 绝对时间轨为准，可跨切点。
+  dialogue_continuity: cue_based
+  # 静默是否必须写原因；true=SoundCue(kind=silence) 需 value 说明。
+  silence_requires_reason: true
+
+content_policy:
+  # 项目内容分级策略键，用于动作伤势、可见/可听表达和审核。
+  rating: project_default
+  # 生成失败必须分诊为技术、内容、结构或审核失败；required=禁止盲目换词重试。
+  generation_failure_triage: required
+  # 项目自己的提示词内容约束；空对象=没有额外项目条目，不继承旧黑名单。
+  prompt_constraints: {}
+
+canvas_policy:
+  # 画布布局策略键，例如按集、按场景或按资产组排列。
+  layout: project_default
+  # 节点间距和布局参数。使用 tv-integrity 前需填 min_x/min_y；规划布局还需 origin/columns。
+  spacing: {}
+  # 节点分组策略键，与 CanvasPlan 的 main/experiment/asset_panel 用途配合。
+  grouping: project_default
+  # 首批写入节点上限；null=未设置，执行前由写入授权明确范围。
+  first_batch_limit: null
+  # LibTV 空间：**一个项目只有一个 spaceId**，所有建项目／建画布／搬节点的调用都从这里取。
+  # 唯一的权威来源；卡片与细则不许写死、不许自建、不许把 folder id 当 spaceId。
+  # null = 未配置 → 停手报缺口（missing_policy=block），不许"先建一个再说"。
+  libtv_space:
+    space_id: null          # 例：16533502（数字，字符串或整数都接受）
+    space_name: null        # 只用于人工核对，不参与判定
+    missing_policy: block   # block=缺配置就停；ask=先问人
+
+artifact_policy:
+  # 项目产物目录模板键，控制文件落点，不影响 ArtifactRef 内容 hash。
+  directory_template: project_default
+  # 文件命名模板键；可使用项目 ID、资产 ID、版本等变量。
+  naming_template: project_default
+  # 历史产物策略。preserve=保留旧版本，不因新图覆盖历史证据。
+  archive_policy: preserve
+
+metric_policy:
+  # 允许统计的命名空间。CLI 仍必须显式 --scope，不会隐式统计全部单元。
+  scopes: [main]
+  # 是否排除未选中的 variant/experiment；true=主片指标不混入未选变体。
+  exclude_unselected_variants: true
+  # deferred 是否计入“必须有正式 ID”的缺口；false=只登记语义，不算缺正式编号。
+  deferred_counts_as_required: false
+  # 交付允许的剩余风险数量；null=不做数量门，但仍必须列 residual_risks。
+  residual_risk_limit: null
+
+impact_policy:
+  # 允许的冲击帧方法：预生成、抽帧重绘、后期插入。
+  methods_allowed: [pregenerate, extract_repaint, post_insert]
+  # 默认方法；null=按节点与外部制作条件选择，不自动套用固定方法。
+  default_method: null
+  # P1 冲击帧后期必须交人工/外部工具完成，不能由契约校验冒充完成。
+  external_handoff: required
+
+runtime:
+  # 外部执行适配器类型；当前源包测试只用 fake store，真实执行才使用 libtv。
+  adapter: libtv
+  # 项目偏好的模型/节点类型，只是偏好，不等于平台真实能力。
+  # 实际参数、参考限制、时长范围必须读取当前 CapabilityProfile。
+  model_preferences: {}
+  batch_limits:
+    # 单批最多节点数；null=未配置，授权批次时必须明确。
+    max_nodes: null
+    # 最大并发任务数；null=未配置，不得据此无限并发。
+    max_concurrent: null
+    # 批次预算上限，单位由项目与平台约定；null=未配置预算。
+    budget: null
+
+approvals:
+  # 初次画风及风格版本变更需要人工确认。
+  style_initial: required
+  # create/update 等外部写入必须给出明确目标与范围。
+  external_write: explicit_scope
+  # generate 必须逐批批准节点、模型、参数、任务数和预算。
+  generation: per_batch
+  # 改号、合并、废号、批量历史引用迁移和低置信分类需要确认。
+  registry_high_risk: required
+  # 独立语义复核按风险触发；公共安全和提交门不能被配置关闭。
+  independent_review: risk_based

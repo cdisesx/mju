@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "state-delta",
+  "type": "object",
+  "required": [
+    "op",
+    "path",
+    "value",
+    "evidence_ref"
+  ],
+  "properties": {
+    "op": {
+      "type": "string",
+      "enum": [
+        "set",
+        "add",
+        "remove",
+        "append"
+      ]
+    },
+    "path": {
+      "type": "string"
+    },
+    "expected": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "evidence_ref": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

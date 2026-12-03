@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "text-integrity-report",
+  "type": "object",
+  "required": [
+    "source_text_hash",
+    "expected_render_hash",
+    "actual_render_hash",
+    "reference_order_hash",
+    "status"
+  ],
+  "properties": {
+    "source_text_hash": {
+      "type": "string"
+    },
+    "expected_render_hash": {
+      "type": "string"
+    },
+    "actual_render_hash": {
+      "type": "string"
+    },
+    "reference_order_hash": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "match",
+        "mismatch",
+        "unavailable"
+      ]
+    },
+    "minimal_diff_ref": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

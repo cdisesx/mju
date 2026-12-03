@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "execution-request",
+  "type": "object",
+  "required": [
+    "request_id",
+    "operation",
+    "target",
+    "node_specs",
+    "prompt_artifact_refs",
+    "write_scope",
+    "idempotency_key"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "target": {
+      "type": "object"
+    },
+    "node_specs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "prompt_artifact_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "write_scope": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "write_authorization_ref": {
+      "type": "string"
+    },
+    "generation_authorization": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,18 @@
+{
+  "metric_policy": {
+    "exclude_unselected_variants": true
+  },
+  "narrative": {
+    "focus_unit": "PU"
+  },
+  "pacing": {
+    "dialogue_chars_per_second": 5,
+    "episode_target_ms": null,
+    "rounding_ms": null,
+    "shot_max_ms": 2000,
+    "silence_budget_ratio": 0.95
+  },
+  "profile_version": "1",
+  "project_id": "VIRTUAL",
+  "schema_version": "1"
+}

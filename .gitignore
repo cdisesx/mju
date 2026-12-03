@@ -1,0 +1,18 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 本地自检产物（优化记录与报告属工作留痕，不入库；测试结果由 tools/ 现场生成）
+reports/
+
+# 不公开的专有名词清单（具体项目名、角色名）。本地保留拦截能力，不入库
+.local-markers.json

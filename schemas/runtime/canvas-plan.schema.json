@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "canvas-plan",
+  "type": "object",
+  "required": [
+    "space_id",
+    "canvas_id",
+    "purpose",
+    "groups",
+    "imports",
+    "nodes",
+    "spacing_policy_ref",
+    "readback_plan_ref"
+  ],
+  "properties": {
+    "canvas_id": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "main",
+        "experiment",
+        "asset_panel"
+      ]
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "imports": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "spacing_policy_ref": {
+      "type": "string"
+    },
+    "readback_plan_ref": {
+      "type": "string"
+    },
+    "space_id": {
+      "type": "string",
+      "pattern": "^[0-9]+$",
+      "description": "LibTV 空间 ID，取自 project.yaml 的 canvas_policy.libtv_space.space_id。一个项目只有一个；不许在调用时新建空间，也不许把 folder id 当 spaceId。"
+    }
+  },
+  "additionalProperties": true
+}

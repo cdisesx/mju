@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "semantic-review",
+  "type": "object",
+  "required": [
+    "candidate_hash",
+    "checker",
+    "verdict",
+    "issues",
+    "resolutions",
+    "reviewed_at"
+  ],
+  "properties": {
+    "candidate_hash": {
+      "type": "string"
+    },
+    "checker": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "resolutions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "reviewed_at": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

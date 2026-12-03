@@ -1,0 +1,17 @@
+{
+  "adapter": "fake",
+  "cache_scope": "test",
+  "contract_hash": "sha256:contract-b",
+  "duration_domain": {},
+  "fetched_at": "fixture-time",
+  "model": "model-b",
+  "node_type": "image",
+  "parameter_schema_ref": "PARAM_B",
+  "raw_contract_ref": "RAW_B",
+  "reference_limits": {
+    "max_refs": 2
+  },
+  "supported_modes": [
+    "image"
+  ]
+}

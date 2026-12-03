@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "prompt-ir",
+  "type": "object",
+  "required": [
+    "ir_version",
+    "node_ref",
+    "style_ref",
+    "semantic_mode",
+    "refs",
+    "blocks",
+    "dialogue",
+    "primary_critical_check_ref",
+    "global_constraints",
+    "negative",
+    "negative_policy",
+    "content_policy_ref",
+    "provenance"
+  ],
+  "properties": {
+    "ir_version": {
+      "type": "string"
+    },
+    "node_ref": {
+      "type": "string"
+    },
+    "style_ref": {
+      "type": "string"
+    },
+    "semantic_mode": {
+      "type": "string"
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "dialogue": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "primary_critical_check_ref": {
+      "type": "string"
+    },
+    "global_constraints": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "negative": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "negative_policy": {
+      "type": "string",
+      "enum": [
+        "compact",
+        "detailed"
+      ]
+    },
+    "content_policy_ref": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

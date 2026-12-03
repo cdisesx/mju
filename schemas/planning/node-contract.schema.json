@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "node-contract",
+  "type": "object",
+  "required": [
+    "node_id",
+    "plan_version",
+    "board_version",
+    "coverage_shots",
+    "duration_ms",
+    "timeline",
+    "primary_critical_check",
+    "required_inputs",
+    "first_frame",
+    "node_boundary",
+    "clip_link",
+    "intake"
+  ],
+  "properties": {
+    "node_id": {
+      "type": "string"
+    },
+    "plan_version": {
+      "type": "string"
+    },
+    "board_version": {
+      "type": "string"
+    },
+    "coverage_shots": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "duration_ms": {
+      "type": "integer"
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "primary_critical_check": {
+      "type": "object"
+    },
+    "required_inputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "first_frame": {
+      "type": "object"
+    },
+    "node_boundary": {
+      "type": "object"
+    },
+    "clip_link": {
+      "type": "object"
+    },
+    "intake": {
+      "type": "object"
+    },
+    "capability_constraints": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

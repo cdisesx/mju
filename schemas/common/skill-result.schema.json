@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "skill-result",
+  "type": "object",
+  "required": [
+    "status",
+    "outputs",
+    "verification",
+    "next"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "done",
+        "blocked",
+        "needs_review"
+      ]
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "verification": {
+      "type": "object"
+    },
+    "state_version": {
+      "type": "string"
+    },
+    "next": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "issue": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

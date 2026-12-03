@@ -1,0 +1,89 @@
+{
+  "contract_version": 1,
+  "skill_id": "prompt",
+  "skill_version": "1.0.0",
+  "protocol_version": 1,
+  "inputs": [
+    "NodeContract、StyleProfile、ReferenceSemantics、DialogueCue/SoundCue、CapabilityProfile、资产节点引用"
+  ],
+  "outputs": [
+    "PromptIR、RenderResult、PromptSnapshot、PromptDiff、验收交接"
+  ],
+  "config_sections": [
+    "prompt_profile",
+    "audio_policy",
+    "content_policy",
+    "runtime"
+  ],
+  "write_scope": [
+    "prompt-ir",
+    "render-result",
+    "prompt-snapshot"
+  ],
+  "tools": [
+    "prompt-ir"
+  ],
+  "work_modes": [
+    "batch"
+  ],
+  "validation": {
+    "schema_first": true,
+    "semantic_review": "model_or_human",
+    "short_result": true
+  },
+  "tests": [
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "C15"
+  ],
+  "budgets": {
+    "skill_chars": 6000,
+    "config_section_chars": 500,
+    "run_context_chars": 1200
+  },
+  "responsibilities": [
+    {
+      "id": "F-VP-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-VP-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-VP-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-VP-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-VP-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-VP-06",
+      "delivery": "full"
+    },
+    {
+      "id": "F-VP-07",
+      "delivery": "full"
+    },
+    {
+      "id": "F-VP-08",
+      "delivery": "full"
+    },
+    {
+      "id": "F-VP-09",
+      "delivery": "full"
+    },
+    {
+      "id": "F-VP-10",
+      "delivery": "contract_only"
+    }
+  ]
+}

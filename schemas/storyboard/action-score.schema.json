@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "action-score",
+  "type": "object",
+  "required": [
+    "action_id",
+    "unit_ref",
+    "participants",
+    "ability_sources",
+    "power_relation",
+    "beats",
+    "physical_consequences",
+    "effect_requests",
+    "keyframe_anchors",
+    "proposed_state_delta",
+    "content_rating_policy"
+  ],
+  "properties": {
+    "action_id": {
+      "type": "string"
+    },
+    "unit_ref": {
+      "type": "string"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "ability_sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "power_relation": {
+      "type": "string"
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "physical_consequences": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "effect_requests": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "keyframe_anchors": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "proposed_state_delta": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "content_rating_policy": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

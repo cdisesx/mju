@@ -1,0 +1,23 @@
+{
+  "canvas_id": "CANVAS_A",
+  "nodes": [
+    {
+      "height": 200,
+      "id": "NODE_A",
+      "width": 300,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "height": 360,
+      "id": "NODE_B",
+      "width": 240,
+      "x": 200,
+      "y": 100
+    }
+  ],
+  "spacing": {
+    "min_x": 50,
+    "min_y": 40
+  }
+}

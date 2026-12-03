@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scene-contract",
+  "type": "object",
+  "required": [
+    "scene_id",
+    "unit_ref",
+    "state_version",
+    "scene_state_ref",
+    "blocking",
+    "axis",
+    "time_group",
+    "camera_requests",
+    "layout_ref",
+    "asset_refs",
+    "continuity_invariants"
+  ],
+  "properties": {
+    "scene_id": {
+      "type": "string"
+    },
+    "unit_ref": {
+      "type": "string"
+    },
+    "state_version": {
+      "type": "string"
+    },
+    "scene_state_ref": {
+      "type": "string"
+    },
+    "blocking": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "axis": {
+      "type": "object"
+    },
+    "time_group": {
+      "type": "object"
+    },
+    "camera_requests": {
+      "type": "array",
+      "description": "每个机位一条；camera_id 是机位身份，同一机位推近不换号（依据 s-shot §4）。",
+      "items": {
+        "type": "object",
+        "required": [
+          "camera_id",
+          "shot_id"
+        ],
+        "properties": {
+          "camera_id": {
+            "type": "string",
+            "pattern": "^CAM[0-9]+$",
+            "description": "机位号：CAM1 / CAM2 …；跨镜同机位沿用同号。"
+          },
+          "shot_id": {
+            "type": "string"
+          },
+          "framing": {
+            "type": "string"
+          },
+          "fov_note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "asset_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "continuity_invariants": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "layout_ref": {
+      "type": "string",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^L\\d+(-\\d+)?$",
+          "description": "指向 L 俯视布局图（唯一权威的机位/站位/轨迹决策依据）。"
+        },
+        {
+          "const": "单机位·无 L",
+          "description": "显式声明本场只有一个真机位、不需要 L。禁止留空。"
+        }
+      ],
+      "description": "空间契约的决策字段：有 L 写 L 号；单机位必须显式写「单机位·无 L」。为唯一权威，geometry_ref 只是可选几何附注。"
+    },
+    "geometry_ref": {
+      "type": "string",
+      "description": "可选：外部几何来源（3D 粗模等）的附注。不承载机位决策；机位与站位一律以 layout_ref 为准。"
+    }
+  },
+  "additionalProperties": true
+}

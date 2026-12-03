@@ -1,0 +1,137 @@
+[
+  {
+    "asset_type": "R",
+    "canonical_name": "character_a.identity",
+    "derived_from": [],
+    "entity_id": "character_a",
+    "id_required": true,
+    "image_required": "yes",
+    "payload": {
+      "kind": "R"
+    },
+    "semantic_key": "character_a.identity",
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "style_version": "1",
+    "visibility": "visible"
+  },
+  {
+    "asset_type": "C",
+    "canonical_name": "character_a.look.state1",
+    "derived_from": [],
+    "entity_id": "character_a",
+    "id_required": true,
+    "image_required": "yes",
+    "payload": {
+      "kind": "C"
+    },
+    "semantic_key": "character_a.look.state1",
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "style_version": "1",
+    "visibility": "visible"
+  },
+  {
+    "asset_type": "M",
+    "canonical_name": "scene_a.geometry",
+    "derived_from": [],
+    "entity_id": "scene_a",
+    "id_required": true,
+    "image_required": "yes",
+    "payload": {
+      "kind": "M"
+    },
+    "semantic_key": "scene_a.geometry",
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "style_version": "1",
+    "visibility": "visible"
+  },
+  {
+    "asset_type": "S",
+    "canonical_name": "scene_a.camera1",
+    "derived_from": [
+      "M01"
+    ],
+    "entity_id": "scene_a",
+    "id_required": true,
+    "image_required": "yes",
+    "payload": {
+      "kind": "S"
+    },
+    "semantic_key": "scene_a.camera1",
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "style_version": "1",
+    "visibility": "visible"
+  },
+  {
+    "asset_type": "P",
+    "canonical_name": "prop_a.entity",
+    "derived_from": [],
+    "entity_id": "prop_a",
+    "id_required": true,
+    "image_required": "yes",
+    "payload": {
+      "kind": "P"
+    },
+    "semantic_key": "prop_a.entity",
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "style_version": "1",
+    "visibility": "visible"
+  },
+  {
+    "asset_type": "F",
+    "canonical_name": "prop_b.temporary",
+    "derived_from": [],
+    "entity_id": "prop_b",
+    "id_required": false,
+    "image_required": "undecided",
+    "payload": {
+      "kind": "F"
+    },
+    "semantic_key": "prop_b.temporary",
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "style_version": "1",
+    "visibility": "visible"
+  },
+  {
+    "asset_type": "U",
+    "canonical_name": "effect_a.shape",
+    "derived_from": [],
+    "entity_id": "effect_a",
+    "id_required": true,
+    "image_required": "undecided",
+    "payload": {
+      "kind": "U"
+    },
+    "semantic_key": "effect_a.shape",
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "style_version": "1",
+    "visibility": "visible"
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "style-profile",
+  "type": "object",
+  "required": [
+    "style_id",
+    "style_version",
+    "status",
+    "visual_statement",
+    "tone",
+    "palette",
+    "color_temperature",
+    "lighting",
+    "materials",
+    "composition_defaults",
+    "aspect_defaults",
+    "global_negative",
+    "prompt_framework_version",
+    "slot_schema_ref",
+    "reference_policy_ref",
+    "trial_evidence_refs"
+  ],
+  "properties": {
+    "style_id": {
+      "type": "string"
+    },
+    "style_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "visual_statement": {
+      "type": "string"
+    },
+    "tone": {
+      "type": "string"
+    },
+    "palette": {
+      "type": "string"
+    },
+    "color_temperature": {
+      "type": "string"
+    },
+    "lighting": {
+      "type": "string"
+    },
+    "materials": {
+      "type": "string"
+    },
+    "composition_defaults": {
+      "type": "object"
+    },
+    "aspect_defaults": {
+      "type": "object"
+    },
+    "global_negative": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "prompt_framework_version": {
+      "type": "string"
+    },
+    "slot_schema_ref": {
+      "type": "string"
+    },
+    "reference_policy_ref": {
+      "type": "string"
+    },
+    "trial_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "approved_ref": {
+      "type": "string"
+    },
+    "style_prefix": {
+      "type": "string",
+      "description": "正向固定段。图片（R/C/S/M/P/U/KF）与视频提示词的第一段，逐字复用、不得改写。缺此字段时 visual_statement 不足以稳定传导画风。"
+    },
+    "style_suffix": {
+      "type": "string",
+      "description": "画质与材质尾段，例如分辨率感、渲染质感、边缘处理。可留空。"
+    },
+    "image_negative": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "图片专用负面清单。与 global_negative（视频用）分开：图片要防的是平涂化、照片化、拼图化，视频要防的是闪烁、跳帧。"
+    },
+    "category_overrides": {
+      "type": "object",
+      "description": "按资产类别覆盖（如 R 板追加「纯色平铺底」、S 机位追加「无人物」）。键为类别代码，值为附加固定段。"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "capability-profile",
+  "type": "object",
+  "required": [
+    "adapter",
+    "model",
+    "node_type",
+    "fetched_at",
+    "cache_scope",
+    "contract_hash",
+    "supported_modes",
+    "parameter_schema_ref",
+    "raw_contract_ref"
+  ],
+  "properties": {
+    "adapter": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "node_type": {
+      "type": "string"
+    },
+    "fetched_at": {
+      "type": "string"
+    },
+    "cache_scope": {
+      "type": "string"
+    },
+    "contract_hash": {
+      "type": "string"
+    },
+    "supported_modes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "duration_domain": {
+      "type": "object"
+    },
+    "reference_limits": {
+      "type": "object"
+    },
+    "parameter_schema_ref": {
+      "type": "string"
+    },
+    "raw_contract_ref": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "contact-pose-spec",
+  "type": "object",
+  "required": [
+    "participants",
+    "contacts",
+    "facing",
+    "relationship_positions",
+    "visible_characters",
+    "framing_scope"
+  ],
+  "properties": {
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "facing": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "relationship_positions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "visible_characters": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "framing_scope": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "run-context",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "task_id",
+    "objective",
+    "stage",
+    "skill_id",
+    "skill_version",
+    "run_mode",
+    "work_mode",
+    "input_refs",
+    "next_action"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "skill_id": {
+      "type": "string"
+    },
+    "skill_version": {
+      "type": "string"
+    },
+    "run_mode": {
+      "type": "string"
+    },
+    "work_mode": {
+      "type": "string"
+    },
+    "input_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "last_verified_ref": {
+      "type": "string"
+    },
+    "next_action": {
+      "type": "string"
+    },
+    "authorization_ref": {
+      "type": "string"
+    },
+    "focus_unit_ref": {
+      "type": "string"
+    },
+    "state_version": {
+      "type": "string"
+    },
+    "open_issue": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "prompt-diff",
+  "type": "object",
+  "required": [
+    "status",
+    "expected_hash",
+    "actual_hash",
+    "differences"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "match",
+        "mismatch"
+      ]
+    },
+    "expected_hash": {
+      "type": "string"
+    },
+    "actual_hash": {
+      "type": "string"
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

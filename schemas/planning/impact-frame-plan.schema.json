@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "impact-frame-plan",
+  "type": "object",
+  "required": [
+    "plan_id",
+    "method",
+    "frame_sequence",
+    "timing",
+    "handoff_ref",
+    "status"
+  ],
+  "properties": {
+    "plan_id": {
+      "type": "string"
+    },
+    "source_media_ref": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "pregenerate",
+        "extract_repaint",
+        "post_insert"
+      ]
+    },
+    "frame_sequence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "timing": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "rejoin_contract": {
+      "type": "string"
+    },
+    "handoff_ref": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "externally_accepted",
+        "completed"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

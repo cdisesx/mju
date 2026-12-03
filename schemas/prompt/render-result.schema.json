@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "render-result",
+  "type": "object",
+  "required": [
+    "text",
+    "semantic_binding_plan",
+    "rendered_text_hash",
+    "reference_order_hash"
+  ],
+  "properties": {
+    "text": {
+      "type": "string"
+    },
+    "semantic_binding_plan": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "rendered_text_hash": {
+      "type": "string"
+    },
+    "reference_order_hash": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

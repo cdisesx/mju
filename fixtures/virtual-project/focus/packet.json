@@ -1,0 +1,83 @@
+{
+  "canon_anchors": [
+    {
+      "anchor_id": "CANON_SYSTEM",
+      "value": "系统仍激活"
+    },
+    {
+      "anchor_id": "CANON_LEVEL",
+      "value": "等级变化有事件证据"
+    }
+  ],
+  "creative_space": [
+    "动作调度和措辞"
+  ],
+  "forbidden": [
+    "禁用事实"
+  ],
+  "future": {
+    "forbidden": [
+      "未来禁句"
+    ],
+    "unit_id": "U_FUTURE"
+  },
+  "objective": "完成当前动作并保留系统连续",
+  "output_contract": "candidate+state_delta",
+  "packet_id": "PK_U001",
+  "previous_result": "角色乙看向远处。",
+  "required": [
+    "REQ_ACTION",
+    "REQ_SYSTEM"
+  ],
+  "source_refs": [
+    {
+      "excerpt_hash": "sha256:excerpt",
+      "locator": "U001",
+      "source_id": "SRC_A",
+      "source_version_hash": "sha256:fixture"
+    }
+  ],
+  "state_before": {
+    "characters": {
+      "角色乙": {
+        "level": 1,
+        "look": "C02",
+        "position": "内侧"
+      },
+      "角色甲": {
+        "level": 1,
+        "look": "C01",
+        "position": "入口"
+      }
+    },
+    "open_loops": {
+      "LOOP_A": {
+        "due": "U_FUTURE",
+        "status": "open"
+      }
+    },
+    "props": {
+      "PROP_A": {
+        "asset": "P01",
+        "owner": "角色甲",
+        "state": "完整"
+      }
+    },
+    "recent_expression_window": [
+      "角色乙看向远处。"
+    ],
+    "scene": {
+      "layout": "M01",
+      "scene_id": "SC_A",
+      "time": "时段甲"
+    },
+    "state_version": "1",
+    "system": {
+      "active": true,
+      "last_event": "SYS001"
+    },
+    "timeline_cursor": "U001.start"
+  },
+  "state_version": "1",
+  "unit_id": "U001"
+}

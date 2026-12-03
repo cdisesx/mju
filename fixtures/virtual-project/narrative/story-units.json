@@ -1,0 +1,142 @@
+[
+  {
+    "canon_status": "main",
+    "ev_refs": [
+      "EV001"
+    ],
+    "forbidden": [
+      "禁用事实"
+    ],
+    "metric_scope": [
+      "main"
+    ],
+    "next_boundary": "U002",
+    "objective": "建立当前目标",
+    "open_loop_refs": [
+      "LOOP_A"
+    ],
+    "parent_id": "ARC_A",
+    "required": [
+      "REQ_ACTION",
+      "REQ_SYSTEM"
+    ],
+    "selected": true,
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "turn": "系统事件改变选择",
+    "unit_id": "U001",
+    "version": "1"
+  },
+  {
+    "canon_status": "main",
+    "ev_refs": [
+      "EV002"
+    ],
+    "forbidden": [],
+    "metric_scope": [
+      "main"
+    ],
+    "next_boundary": "U003",
+    "objective": "处理选择后果",
+    "open_loop_refs": [
+      "LOOP_A"
+    ],
+    "parent_id": "ARC_A",
+    "required": [
+      "REQ_RESULT"
+    ],
+    "selected": true,
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "turn": "角色关系改变",
+    "unit_id": "U002",
+    "version": "1"
+  },
+  {
+    "canon_status": "main",
+    "ev_refs": [
+      "EV003"
+    ],
+    "forbidden": [],
+    "metric_scope": [
+      "main"
+    ],
+    "next_boundary": "U_FUTURE",
+    "objective": "完成当前结算",
+    "open_loop_refs": [
+      "LOOP_A"
+    ],
+    "parent_id": "ARC_A",
+    "required": [
+      "REQ_CLOSE"
+    ],
+    "selected": true,
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "turn": "开放承诺仍保留",
+    "unit_id": "U003",
+    "version": "1"
+  },
+  {
+    "canon_status": "main",
+    "ev_refs": [
+      "EV_FUTURE"
+    ],
+    "forbidden": [],
+    "metric_scope": [
+      "future"
+    ],
+    "next_boundary": null,
+    "objective": "未来边界",
+    "open_loop_refs": [
+      "LOOP_A"
+    ],
+    "parent_id": "ARC_A",
+    "required": [
+      "REQ_FUTURE"
+    ],
+    "selected": false,
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "turn": "尚未创作",
+    "unit_id": "U_FUTURE",
+    "version": "1"
+  },
+  {
+    "canon_status": "variant",
+    "ev_refs": [
+      "EV002"
+    ],
+    "forbidden": [],
+    "metric_scope": [
+      "variant"
+    ],
+    "next_boundary": "U003",
+    "objective": "备选处理",
+    "open_loop_refs": [],
+    "parent_id": "U002",
+    "required": [],
+    "selected": false,
+    "source_refs": [
+      {
+        "source_id": "SRC_A"
+      }
+    ],
+    "turn": "备选转折",
+    "unit_id": "U_VARIANT",
+    "variant_group": "VG_A",
+    "version": "1"
+  }
+]

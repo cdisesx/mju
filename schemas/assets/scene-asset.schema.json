@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scene-asset",
+  "type": "object",
+  "required": [
+    "asset_ref",
+    "workflow",
+    "initial_state",
+    "geometry_ref",
+    "camera_derivation_ref",
+    "inherit",
+    "exclude"
+  ],
+  "properties": {
+    "asset_ref": {
+      "type": "string"
+    },
+    "workflow": {
+      "type": "string",
+      "enum": [
+        "M",
+        "L",
+        "S"
+      ]
+    },
+    "initial_state": {
+      "type": "string"
+    },
+    "geometry_ref": {
+      "type": "string"
+    },
+    "camera_derivation_ref": {
+      "type": "string"
+    },
+    "inherit": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

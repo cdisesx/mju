@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "effect-asset",
+  "type": "object",
+  "required": [
+    "asset_ref",
+    "effect_class",
+    "shape",
+    "color",
+    "boundary",
+    "direction",
+    "reuse",
+    "reference_timing",
+    "image_required"
+  ],
+  "properties": {
+    "asset_ref": {
+      "type": "string"
+    },
+    "effect_class": {
+      "type": "string"
+    },
+    "shape": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    },
+    "boundary": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string"
+    },
+    "reuse": {
+      "type": "string"
+    },
+    "reference_timing": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "image_required": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

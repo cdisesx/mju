@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "character-asset",
+  "type": "object",
+  "required": [
+    "asset_ref",
+    "workflow",
+    "identity_anchors",
+    "inherit",
+    "differences",
+    "visible_characters"
+  ],
+  "properties": {
+    "asset_ref": {
+      "type": "string"
+    },
+    "workflow": {
+      "type": "string",
+      "enum": [
+        "R",
+        "C"
+      ]
+    },
+    "identity_anchors": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "inherit": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "visible_characters": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "derivative_handoff": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

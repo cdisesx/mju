@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dispatch",
+  "type": "object",
+  "required": [
+    "task_id",
+    "project_profile_version",
+    "skill_id",
+    "skill_version",
+    "contract_version",
+    "run_mode",
+    "work_mode",
+    "input_refs",
+    "write_scope",
+    "next_action"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "project_profile_version": {
+      "type": "string"
+    },
+    "skill_id": {
+      "type": "string"
+    },
+    "skill_version": {
+      "type": "string"
+    },
+    "contract_version": {
+      "type": "string"
+    },
+    "run_mode": {
+      "type": "string",
+      "enum": [
+        "light",
+        "controlled"
+      ]
+    },
+    "work_mode": {
+      "type": "string",
+      "enum": [
+        "batch",
+        "focus"
+      ]
+    },
+    "input_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "write_scope": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "authorization_ref": {
+      "type": "string"
+    },
+    "next_action": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

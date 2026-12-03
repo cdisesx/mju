@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "camera-spec",
+  "type": "object",
+  "required": [
+    "start_framing",
+    "size",
+    "height",
+    "angle"
+  ],
+  "properties": {
+    "start_framing": {
+      "type": "string"
+    },
+    "end_framing": {
+      "type": "string"
+    },
+    "size": {
+      "type": "string"
+    },
+    "height": {
+      "type": "string"
+    },
+    "angle": {
+      "type": "string"
+    },
+    "lens": {
+      "type": "string"
+    },
+    "movement": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "speed": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,30 @@
+{
+  "artifact_candidates": [
+    {
+      "kind": "story_unit",
+      "text": "角色甲抬手，系统提示出现。角色乙退后。"
+    }
+  ],
+  "candidate_id": "CAND_U001",
+  "claims": [
+    "CANON_SYSTEM",
+    "CANON_LEVEL"
+  ],
+  "coverage": [
+    "REQ_ACTION",
+    "REQ_SYSTEM"
+  ],
+  "intentional_callbacks": [],
+  "packet_id": "PK_U001",
+  "state_delta": [
+    {
+      "evidence_ref": "CANON_LEVEL",
+      "expected": 1,
+      "op": "set",
+      "path": "/characters/角色甲/level",
+      "value": 2
+    }
+  ],
+  "state_version": "1",
+  "unit_id": "U001"
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "shot",
+  "type": "object",
+  "required": [
+    "shot_id",
+    "unit_id",
+    "ev_refs",
+    "framing",
+    "visual_action",
+    "dialogue",
+    "sounds",
+    "duration_ms",
+    "duration_mode",
+    "duration_basis_ref",
+    "asset_refs",
+    "state_before_ref",
+    "proposed_state_delta"
+  ],
+  "properties": {
+    "shot_id": {
+      "type": "string"
+    },
+    "unit_id": {
+      "type": "string"
+    },
+    "ev_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "framing": {
+      "type": "object"
+    },
+    "visual_action": {
+      "type": "string"
+    },
+    "dialogue": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sounds": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "duration_ms": {
+      "type": "integer"
+    },
+    "duration_mode": {
+      "type": "string",
+      "enum": [
+        "calculated",
+        "fixed",
+        "waiver"
+      ]
+    },
+    "duration_basis_ref": {
+      "type": "string"
+    },
+    "fixed_reason": {
+      "type": "string"
+    },
+    "rounding_result_ms": {
+      "type": "integer"
+    },
+    "asset_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "state_before_ref": {
+      "type": "string"
+    },
+    "proposed_state_delta": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "shot_cut": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

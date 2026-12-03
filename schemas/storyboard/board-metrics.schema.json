@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "board-metrics",
+  "type": "object",
+  "required": [
+    "board_ref",
+    "scope",
+    "shot_count",
+    "duration_ms",
+    "dialogue_chars",
+    "silence_ms",
+    "coverage",
+    "issues"
+  ],
+  "properties": {
+    "board_ref": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "shot_count": {
+      "type": "integer"
+    },
+    "duration_ms": {
+      "type": "integer"
+    },
+    "dialogue_chars": {
+      "type": "integer"
+    },
+    "silence_ms": {
+      "type": "integer"
+    },
+    "coverage": {
+      "type": "object"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

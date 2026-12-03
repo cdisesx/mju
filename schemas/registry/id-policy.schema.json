@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "id-policy",
+  "type": "object",
+  "required": [
+    "kind",
+    "allocator",
+    "semantic_key_fields",
+    "reuse_policy",
+    "retired_id_policy"
+  ],
+  "properties": {
+    "kind": {
+      "type": "string"
+    },
+    "allocator": {
+      "type": "string",
+      "enum": [
+        "sequence",
+        "derived",
+        "external"
+      ]
+    },
+    "pattern": {
+      "type": "string"
+    },
+    "sequence_start": {
+      "type": "integer"
+    },
+    "namespace": {
+      "type": "string"
+    },
+    "semantic_key_fields": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "parent_kind": {
+      "type": "string"
+    },
+    "reuse_policy": {
+      "type": "string"
+    },
+    "retired_id_policy": {
+      "type": "string",
+      "enum": [
+        "never_reuse"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

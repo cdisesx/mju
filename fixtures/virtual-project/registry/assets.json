@@ -1,0 +1,28 @@
+{
+  "archive": [],
+  "counters": {},
+  "policies": {},
+  "production_requests": {},
+  "project_id": "VIRTUAL",
+  "records": {
+    "C01": {
+      "id": "C01",
+      "record_version": 1
+    },
+    "M01": {
+      "id": "M01",
+      "record_version": 1
+    },
+    "S01-01": {
+      "id": "S01-01",
+      "record_version": 1
+    },
+    "L10": {
+      "id": "L10",
+      "record_version": 1
+    }
+  },
+  "requests": {},
+  "reviews": {},
+  "schema_version": "1"
+}

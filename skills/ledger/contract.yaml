@@ -1,0 +1,86 @@
+{
+  "contract_version": 1,
+  "skill_id": "ledger",
+  "skill_version": "1.0.0",
+  "protocol_version": 1,
+  "inputs": [
+    "EnsureRequest、IdPolicy、ProductionCommit、实际文件与外部映射证据"
+  ],
+  "outputs": [
+    "EnsureResult、RegistryRecord、ProductionCommit、ReconcileReport"
+  ],
+  "config_sections": [
+    "numbering",
+    "paths",
+    "approvals"
+  ],
+  "write_scope": [
+    "registry-record",
+    "production-commit",
+    "reconcile-report"
+  ],
+  "tools": [
+    "registry-engine"
+  ],
+  "work_modes": [
+    "batch"
+  ],
+  "validation": {
+    "schema_first": true,
+    "semantic_review": "model_or_human",
+    "short_result": true
+  },
+  "tests": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12"
+  ],
+  "budgets": {
+    "skill_chars": 4000,
+    "config_section_chars": 500,
+    "run_context_chars": 1200
+  },
+  "responsibilities": [
+    {
+      "id": "F-REG-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-REG-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-REG-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-REG-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-REG-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-REG-06",
+      "delivery": "full"
+    },
+    {
+      "id": "F-REG-07",
+      "delivery": "full"
+    },
+    {
+      "id": "F-REG-08",
+      "delivery": "full"
+    }
+  ]
+}

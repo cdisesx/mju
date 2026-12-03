@@ -1,0 +1,419 @@
+{
+  "nodes": [
+    {
+      "board_version": "1",
+      "capability_constraints": {},
+      "clip_link": {
+        "invariants": [
+          "look",
+          "scene"
+        ],
+        "next_node": "N002"
+      },
+      "coverage_shots": [
+        "SH001",
+        "SH002"
+      ],
+      "duration_ms": 2200,
+      "extensions": {
+        "frame_plan_ref": "FRAME_N001"
+      },
+      "first_frame": {
+        "asset_ref": "M01",
+        "source": "scene_asset"
+      },
+      "intake": {
+        "reason": "新生成计划",
+        "type": "new"
+      },
+      "node_boundary": {
+        "end_state": "状态连续",
+        "kf_required": false
+      },
+      "node_id": "N001",
+      "plan_version": "1",
+      "primary_critical_check": {
+        "description": "保持人物与空间连续",
+        "id": "CHECK_N001"
+      },
+      "required_inputs": [
+        "C01",
+        "M01"
+      ],
+      "timeline": [
+        {
+          "end_ms": 1000,
+          "shot_ref": "SH001",
+          "start_ms": 0
+        },
+        {
+          "end_ms": 2200,
+          "shot_ref": "SH002",
+          "start_ms": 1000
+        }
+      ]
+    },
+    {
+      "board_version": "1",
+      "capability_constraints": {},
+      "clip_link": {
+        "invariants": [
+          "look",
+          "scene"
+        ],
+        "next_node": "N003"
+      },
+      "coverage_shots": [
+        "SH003",
+        "SH004"
+      ],
+      "duration_ms": 2800,
+      "extensions": {
+        "frame_plan_ref": "FRAME_N002"
+      },
+      "first_frame": {
+        "frame": "tail",
+        "node_id": "N001",
+        "source": "generated_node"
+      },
+      "intake": {
+        "reason": "新生成计划",
+        "type": "new"
+      },
+      "node_boundary": {
+        "end_state": "状态连续",
+        "kf_required": true
+      },
+      "node_id": "N002",
+      "plan_version": "1",
+      "primary_critical_check": {
+        "description": "保持人物与空间连续",
+        "id": "CHECK_N002"
+      },
+      "required_inputs": [
+        "C01",
+        "M01"
+      ],
+      "timeline": [
+        {
+          "end_ms": 1500,
+          "shot_ref": "SH003",
+          "start_ms": 0
+        },
+        {
+          "end_ms": 2800,
+          "shot_ref": "SH004",
+          "start_ms": 1500
+        }
+      ]
+    },
+    {
+      "board_version": "1",
+      "capability_constraints": {},
+      "clip_link": {
+        "invariants": [
+          "look",
+          "scene"
+        ],
+        "next_node": null
+      },
+      "coverage_shots": [
+        "SH005",
+        "SH006"
+      ],
+      "duration_ms": 3000,
+      "extensions": {
+        "frame_plan_ref": "FRAME_N003"
+      },
+      "first_frame": {
+        "frame": "tail",
+        "node_id": "N002",
+        "source": "generated_node"
+      },
+      "intake": {
+        "reason": "新生成计划",
+        "type": "new"
+      },
+      "node_boundary": {
+        "end_state": "状态连续",
+        "kf_required": false
+      },
+      "node_id": "N003",
+      "plan_version": "1",
+      "primary_critical_check": {
+        "description": "保持人物与空间连续",
+        "id": "CHECK_N003"
+      },
+      "required_inputs": [
+        "C01",
+        "M01"
+      ],
+      "timeline": [
+        {
+          "end_ms": 1400,
+          "shot_ref": "SH005",
+          "start_ms": 0
+        },
+        {
+          "end_ms": 3000,
+          "shot_ref": "SH006",
+          "start_ms": 1400
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [
+        {
+          "cue_id": "Q001",
+          "emotion": "中性",
+          "end_ms": 600,
+          "lip_sync": true,
+          "offscreen": false,
+          "source_ref": "SRC_A",
+          "speaker": "角色甲",
+          "start_ms": 0,
+          "text": "台词1。",
+          "text_hash": "sha256:ed2e46c3d157594c305abdb7f466e046cfa9650ba3e9c03bf7522ef300509095",
+          "voice": "项目配置声线"
+        }
+      ],
+      "duration_basis_ref": null,
+      "duration_mode": "calculated",
+      "duration_ms": 1000,
+      "ev_refs": [
+        "EV001"
+      ],
+      "fixed_reason": null,
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1000,
+      "shot_id": "SH001",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A001",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U001",
+      "visual_action": "角色甲完成动作1"
+    },
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [],
+      "duration_basis_ref": "SRC_A",
+      "duration_mode": "fixed",
+      "duration_ms": 1200,
+      "ev_refs": [
+        "EV001"
+      ],
+      "fixed_reason": "动作停顿需要固定长度",
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1200,
+      "shot_id": "SH002",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A002",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U001",
+      "visual_action": "角色甲完成动作2"
+    },
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [
+        {
+          "cue_id": "Q003",
+          "emotion": "中性",
+          "end_ms": 600,
+          "lip_sync": true,
+          "offscreen": false,
+          "source_ref": "SRC_A",
+          "speaker": "角色甲",
+          "start_ms": 0,
+          "text": "台词3。",
+          "text_hash": "sha256:6a2de96d90b391610658f40613d32255df662aa11ecbfd3454b995f40fec67f0",
+          "voice": "项目配置声线"
+        }
+      ],
+      "duration_basis_ref": null,
+      "duration_mode": "calculated",
+      "duration_ms": 1500,
+      "ev_refs": [
+        "EV002"
+      ],
+      "fixed_reason": null,
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1500,
+      "shot_id": "SH003",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A003",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U002",
+      "visual_action": "角色甲完成动作3"
+    },
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [],
+      "duration_basis_ref": null,
+      "duration_mode": "calculated",
+      "duration_ms": 1300,
+      "ev_refs": [
+        "EV002"
+      ],
+      "fixed_reason": null,
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1300,
+      "shot_id": "SH004",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A004",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U002",
+      "visual_action": "角色甲完成动作4"
+    },
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [
+        {
+          "cue_id": "Q005",
+          "emotion": "中性",
+          "end_ms": 600,
+          "lip_sync": true,
+          "offscreen": false,
+          "source_ref": "SRC_A",
+          "speaker": "角色甲",
+          "start_ms": 0,
+          "text": "台词5。",
+          "text_hash": "sha256:b72f926c8d4f1ba20966b49cb7e3c914b8e5fac034a6804584e2b2130f59ad71",
+          "voice": "项目配置声线"
+        }
+      ],
+      "duration_basis_ref": null,
+      "duration_mode": "calculated",
+      "duration_ms": 1400,
+      "ev_refs": [
+        "EV003"
+      ],
+      "fixed_reason": null,
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1400,
+      "shot_id": "SH005",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A005",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U003",
+      "visual_action": "角色甲完成动作5"
+    },
+    {
+      "asset_refs": [
+        "C01",
+        "M01"
+      ],
+      "dialogue": [],
+      "duration_basis_ref": null,
+      "duration_mode": "calculated",
+      "duration_ms": 1600,
+      "ev_refs": [
+        "EV003"
+      ],
+      "fixed_reason": null,
+      "framing": {
+        "angle": "正面",
+        "height": "眼平",
+        "size": "项目配置",
+        "start_framing": "中景"
+      },
+      "proposed_state_delta": [],
+      "rounding_result_ms": 1600,
+      "shot_id": "SH006",
+      "sounds": [
+        {
+          "crosses_cut": false,
+          "cue_id": "A006",
+          "kind": "silence",
+          "source_ref": "SRC_A",
+          "value": "保留动作间隙"
+        }
+      ],
+      "state_before_ref": "STATE_1",
+      "unit_id": "U003",
+      "visual_action": "角色甲完成动作6"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "frames": [],
+    "kf_required": false,
+    "node_ref": "N001",
+    "reason": "连续动作无需静态帧"
+  },
+  {
+    "frames": [
+      {
+        "contact_pose_ref": "CONTACT_A",
+        "id": "KF_A"
+      }
+    ],
+    "kf_required": true,
+    "node_ref": "N002",
+    "reason": "复杂接触需要姿态锚点"
+  },
+  {
+    "frames": [],
+    "kf_required": false,
+    "node_ref": "N003",
+    "reason": "使用前一节点尾帧接链"
+  }
+]

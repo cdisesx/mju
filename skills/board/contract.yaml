@@ -1,0 +1,144 @@
+{
+  "contract_version": 1,
+  "skill_id": "board",
+  "skill_version": "1.0.0",
+  "protocol_version": 1,
+  "inputs": [
+    "StoryUnit、NarrativeState、场景 canon、能力与力量关系、项目 pacing/camera/audio/metric 配置"
+  ],
+  "outputs": [
+    "SceneContract、站位与轴线、Shot、CameraSpec、DialogueCue、SoundCue、BoardMetrics、ActionScore"
+  ],
+  "config_sections": [
+    "scene_policy",
+    "narrative",
+    "pacing",
+    "camera_policy",
+    "audio_policy",
+    "content_policy",
+    "metric_policy"
+  ],
+  "write_scope": [
+    "blocking-plan",
+    "storyboard",
+    "dialogue-cue",
+    "sound-cue",
+    "board-metrics",
+    "action-score"
+  ],
+  "tools": [
+    "board-metrics"
+  ],
+  "work_modes": [
+    "batch",
+    "focus"
+  ],
+  "validation": {
+    "schema_first": true,
+    "semantic_review": "model_or_human",
+    "short_result": true
+  },
+  "tests": [
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+  ],
+  "budgets": {
+    "skill_chars": 6500,
+    "config_section_chars": 500,
+    "run_context_chars": 1200
+  },
+  "responsibilities": [
+    {
+      "id": "F-BLK-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BLK-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BLK-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BLK-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BLK-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BLK-06",
+      "delivery": "external_interface_only"
+    },
+    {
+      "id": "F-BRD-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BRD-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BRD-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BRD-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BRD-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BRD-06",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BRD-07",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BRD-08",
+      "delivery": "full"
+    },
+    {
+      "id": "F-BRD-09",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ACT-01",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ACT-02",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ACT-03",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ACT-04",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ACT-05",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ACT-06",
+      "delivery": "full"
+    },
+    {
+      "id": "F-ACT-07",
+      "delivery": "contract_only"
+    }
+  ]
+}

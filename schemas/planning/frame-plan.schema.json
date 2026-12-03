@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "frame-plan",
+  "type": "object",
+  "required": [
+    "node_ref",
+    "kf_required",
+    "reason",
+    "frames"
+  ],
+  "properties": {
+    "node_ref": {
+      "type": "string"
+    },
+    "kf_required": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

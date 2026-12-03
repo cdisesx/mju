@@ -1,0 +1,17 @@
+{
+  "focus_unit_ref": "U001",
+  "input_refs": [
+    "PK_U001"
+  ],
+  "next_action": "submit_candidate",
+  "objective": "完成当前单元",
+  "project_id": "VIRTUAL",
+  "run_mode": "controlled",
+  "schema_version": "1",
+  "skill_id": "narrative-state",
+  "skill_version": "0.1.0",
+  "stage": "story",
+  "state_version": "1",
+  "task_id": "TASK_A",
+  "work_mode": "focus"
+}

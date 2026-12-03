@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ensure-request",
+  "type": "object",
+  "required": [
+    "project_id",
+    "kind",
+    "semantic_key",
+    "payload_hash",
+    "id_required",
+    "image_required",
+    "derived_from",
+    "requester",
+    "idempotency_key"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "semantic_key": {
+      "type": "string"
+    },
+    "entity_id": {
+      "type": "string"
+    },
+    "parent_id": {
+      "type": "string"
+    },
+    "payload_hash": {
+      "type": "string"
+    },
+    "id_required": {
+      "type": "boolean"
+    },
+    "image_required": {
+      "type": "string"
+    },
+    "derived_from": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "requester": {
+      "type": "string"
+    },
+    "idempotency_key": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

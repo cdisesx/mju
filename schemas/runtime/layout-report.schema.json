@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "layout-report",
+  "type": "object",
+  "required": [
+    "canvas_ref",
+    "status",
+    "overlaps",
+    "spacing_violations",
+    "measured_size_refs",
+    "report_ref"
+  ],
+  "properties": {
+    "canvas_ref": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "overlaps": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "spacing_violations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "measured_size_refs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "report_ref": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}
